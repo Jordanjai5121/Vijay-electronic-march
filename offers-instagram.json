@@ -1,5 +1,5 @@
 {
-  "source": "Instagram @vijay_electronics_tpj + @vijayaudios_official",
+  "source": "Instagram @vijay_electronics_tpj",
   "source_url": "https://www.instagram.com/vijay_electronics_tpj/",
   "updated_at": "2027-01-02",
   "note": "Auto-refresh target: scheduled job extracts latest Instagram offers and rewrites this file only; site reads it at load, embedded fallback in index.html if fetch fails. price:null = price enquiry.",
@@ -150,8 +150,7 @@
         "GS-205S — 500W",
         "GS-250A — 600W"
       ],
-      "source": "@vijayaudios_official + @vijay_electronics_tpj"
+      "source": "@vijay_electronics_tpj"
     }
-  ],
-  "source_url_2": "https://www.instagram.com/vijayaudios_official/"
+  ]
 }
