@@ -185,7 +185,7 @@ section.pad{padding:64px 0;}
 .pdp-thumb-photo{width:64px;height:64px;border-radius:10px;overflow:hidden;border:2px solid var(--line);flex-shrink:0;}
 .pdp-photo .photo-fallback svg,.pdp-photo .photo-fallback{width:100%;height:100%;}
 .cart-photo{width:70px;height:70px;border-radius:10px;overflow:hidden;flex-shrink:0;}
-.sugg-photo{width:38px;height:38px;border-radius:8px;overflow:hidden;flex-shrink:0;}
+.sugg-offer-img{width:54px;height:54px;object-fit:cover;border-radius:10px;flex:0 0 54px}.sugg-photo{width:38px;height:38px;border-radius:8px;overflow:hidden;flex-shrink:0;}
 .sugg-photo .photo-fallback{background:var(--navy);color:#fff;}
 .sugg-photo .photo-fallback svg{width:50%;height:50%;}
  
@@ -1363,7 +1363,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       '</a>' +
       '<div class="searchbox">' +
         '<span class="icon">🔍</span>' +
-        '<input id="searchInput" type="text" placeholder="Search TVs, speakers, amplifiers, fans...">' +
+        '<input id="searchInput" type="text" placeholder="Search MITLA, Toyotone, JBL, offers, TVs, speakers...">' +
         '<div class="search-suggest" id="searchSuggest"></div>' +
       '</div>' +
       '<nav class="navlinks desk-only">' +
@@ -1564,7 +1564,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     '</div></section>' +
     offerBannerBelowHtml() +
     '<section class="pad reveal" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="sec-head"><div><h2>Brands We Sell</h2><p>Audio-first range, genuine products with warranty support</p></div></div><div class="brands-row"><button class="brand-btn" data-nav="#/brand/TOYOTONE">TOYOTONE</button><button class="brand-btn" data-nav="#/brand/JBL">JBL</button><button class="brand-btn" data-nav="#/brand/ZEBRONICS">ZEBRONICS</button><button class="brand-btn" data-nav="#/brand/GEESONIC">GEESONIC</button><button class="brand-btn" data-nav="#/brand/TAKAI">TAKAI</button><button class="brand-btn" data-nav="#/brand/MITLA">MITLA</button><button class="brand-btn" data-nav="#/brand/TARGET">TARGET</button><button class="brand-btn" data-nav="#/brand/HARNAM">HARNAM</button><button class="brand-btn" data-nav="#/brand/WORLDTECH">WORLDTECH</button><button class="brand-btn" data-nav="#/brand/IMPEX">IMPEX</button><button class="brand-btn" data-nav="#/brand/BAJAJ">BAJAJ</button><button class="brand-btn" data-nav="#/brand/PIONEER">PIONEER</button></div></div></section>' +
-    renderInstagramSection(8) +
+    renderInstagramSection(12) +
     '<section class="pad reveal" style="padding-top:0"><div class="wrap">' +
       '<div class="sec-head"><div><span style="color:#ffcf9a;font-weight:850;letter-spacing:.08em">⭐ WHY VIJAY ELECTRONICS</span><h2>Wholesale Prices. Genuine Products. Easy WhatsApp Ordering.</h2></div></div>' +
       '<div class="why-grid"><div class="why-photo"><img src="'+IMG.hero+'" alt=""><div class="why-badge">25k+ Instagram followers<span>@vijay_electronics_tpj · daily offer updates</span></div></div>' +
@@ -2553,24 +2553,39 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       var q = e.target.value.trim().toLowerCase();
       var box = document.getElementById('searchSuggest');
       if(q.length<2){ box.classList.remove('open'); box.innerHTML=''; return; }
+      var offerMatches = IG_OFFERS.map(function(o,i){return {o:o,i:i};}).filter(function(x){
+        return (x.o.title+' '+x.o.tag+' '+x.o.items.join(' ')).toLowerCase().indexOf(q)>-1;
+      }).slice(0,6);
       var matches = PRODUCTS.filter(function(p){
         return p.name.toLowerCase().indexOf(q)>-1 ||
                p.category.toLowerCase().indexOf(q)>-1 ||
                p.sku.toLowerCase().indexOf(q)>-1 ||
                p.brand.toLowerCase().indexOf(q)>-1;
       }).slice(0,8);
-      if(matches.length===0){
-        box.innerHTML = '<div class="sugg-empty">No products found for "'+escapeHtml(e.target.value)+'"</div>';
+      if(matches.length===0 && offerMatches.length===0){
+        box.innerHTML = '<div class="sugg-empty">No products/offers found for "'+escapeHtml(e.target.value)+'"</div>';
       } else {
-        box.innerHTML = '<div class="meta">'+matches.length+' result(s)</div>' + matches.map(function(p){
+        box.innerHTML = (offerMatches.length ? '<div class="meta">🔥 Instagram Offers</div>' + offerMatches.map(function(x){
+          return '<div class="sugg-item" data-offer-sugg="'+x.i+'">' +
+            '<img class="sugg-offer-img" src="'+offerImage(x.o)+'" alt="">' +
+            '<div><div class="sugg-name">'+escapeHtml(x.o.title)+'</div><div class="sugg-sub">Instagram Offer · '+escapeHtml(x.o.tag)+'</div></div>' +
+            '<div class="sugg-price">'+escapeHtml(igPriceText(x.o))+'</div></div>';
+        }).join('') : '') +
+        (matches.length ? '<div class="meta">'+matches.length+' product result(s)</div>' + matches.map(function(p){
           return '<div class="sugg-item" data-nav="#/product/'+p.id+'">' +
             photoSlot(storageUrl('products', p.sku+'.jpg'), iconFor(p.category), 'sugg-photo', productFallback(p)) +
             '<div><div class="sugg-name">'+escapeHtml(p.name)+'</div><div class="sugg-sub">'+p.sku+' &middot; '+escapeHtml(p.category)+'</div></div>' +
             '<div class="sugg-price">'+money(p.price)+'</div>' +
           '</div>';
-        }).join('');
+        }).join('') : '');
       }
       box.classList.add('open');
+      box.querySelectorAll('[data-offer-sugg]').forEach(function(el){
+        el.addEventListener('click', function(){
+          box.classList.remove('open'); e.target.value='';
+          openOfferLightbox(parseInt(el.getAttribute('data-offer-sugg'),10));
+        });
+      });
       box.querySelectorAll('[data-nav]').forEach(function(el){
         el.addEventListener('click', function(){
           nav(el.getAttribute('data-nav'));

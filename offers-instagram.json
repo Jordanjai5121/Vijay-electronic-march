@@ -2,7 +2,7 @@
   "source": "Instagram @vijay_electronics_tpj",
   "source_url": "https://www.instagram.com/vijay_electronics_tpj/",
   "updated_at": "2027-01-02",
-  "note": "Auto-refresh target: scheduled job extracts latest Instagram offers and rewrites this file only; site reads it at load, embedded fallback in index.html if fetch fails. price:null = price enquiry.",
+  "note": "Extracted from 203 Instagram posts/reels (201 reels + 2 posts) on 2 Jan 2027. Prices only where caption clearly stated; price:null = enquiry. Confirm current stock/price on WhatsApp.",
   "offers": [
     {
       "tag": "Home Theatre",
@@ -10,22 +10,21 @@
       "price": 11000,
       "img": "sub-amplifier",
       "items": [
-        "MITLA amplifier",
+        "MITLA 5.1 amplifier",
         "10\" subwoofer + 5 speakers",
-        "Bajaj EMI available",
-        "Tamil Nadu delivery"
+        "Bluetooth / AUX / FM / Pendrive"
       ],
       "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Home Theatre",
-      "title": "Pantech 5.1 Heavy Amp Home Theater Combo",
+      "title": "Pantech 5.1 Heavy Amp + Geesonic 10\" Subwoofer Home Theater Combo",
       "price": 9999,
       "img": "audio",
       "items": [
-        "Heavy amplifier combo",
-        "1-year warranty",
-        "Bajaj EMI available"
+        "Pantech 5.1 heavy amplifier",
+        "Geesonic 10\" subwoofer + box",
+        "1-year warranty"
       ],
       "source": "@vijay_electronics_tpj"
     },
@@ -36,8 +35,8 @@
       "img": "sub-woofer",
       "items": [
         "1200W max / 600W RMS",
-        "MDF L-ported box included",
-        "Bajaj EMI available"
+        "MDF L-ported box",
+        "Fitting + grill + 5m wire"
       ],
       "source": "@vijay_electronics_tpj"
     },
@@ -48,8 +47,8 @@
       "img": "sub-woofer",
       "items": [
         "1500W max / 325W RMS",
-        "1-year warranty",
-        "Bajaj EMI available"
+        "4th order MDF box",
+        "1-year warranty"
       ],
       "source": "@vijay_electronics_tpj"
     },
@@ -59,9 +58,9 @@
       "price": 16000,
       "img": "sub-woofer",
       "items": [
-        "Complete theatre setup",
-        "Toyotone speakers",
-        "Bajaj EMI available"
+        "JBL subwoofer + box",
+        "Toyotone front/surround/centre speakers",
+        "Complete theatre setup"
       ],
       "source": "@vijay_electronics_tpj"
     },
@@ -73,8 +72,7 @@
       "items": [
         "5.25\" subwoofer",
         "Bluetooth 5.3 · HDMI ARC",
-        "1-year warranty",
-        "Free Tamil Nadu delivery"
+        "1-year warranty"
       ],
       "source": "@vijay_electronics_tpj"
     },
@@ -82,51 +80,460 @@
       "tag": "Portable Speaker",
       "title": "Takai Portable Bluetooth Speakers with RGB LED",
       "price": 899,
-      "onwards": true,
       "img": "sub-speaker",
       "items": [
-        "PS-10 — ₹899",
-        "PS-7 — ₹1,299",
-        "PS-11 — ₹1,399",
-        "PS-14 — ₹1,599"
+        "PS-10 ₹899",
+        "PS-7 ₹1,299",
+        "PS-11 ₹1,399",
+        "PS-14 ₹1,599"
       ],
-      "source": "@vijay_electronics_tpj"
+      "source": "@vijay_electronics_tpj",
+      "onwards": true
     },
     {
       "tag": "TV Combo",
-      "title": "TV Combo Offers",
+      "title": "TV Combo Offers — 32\" Smart TV + Soundbar/Home Theatre + Stabilizer",
       "price": 9999,
-      "onwards": true,
       "img": "tv",
       "items": [
-        "Combo offers starting at this price",
-        "Bajaj EMI available",
-        "Tamil Nadu delivery"
+        "32\" Smart TV",
+        "Soundbar / home theatre",
+        "Stabilizer + wall mount"
+      ],
+      "source": "@vijay_electronics_tpj",
+      "onwards": true
+    },
+    {
+      "tag": "Kitchen Combo",
+      "title": "Kitchen Combo — Stove, Induction, Cooker, Mixie, Kadai, Tawa, Pan",
+      "price": 6999,
+      "img": "kitchen",
+      "items": [
+        "3-burner LPG stove",
+        "Induction + cooker + mixie",
+        "Kadai · tawa · pan"
+      ],
+      "source": "@vijay_electronics_tpj",
+      "onwards": true
+    },
+    {
+      "tag": "Bass Combo",
+      "title": "Bass Lovers Mega Combo Offer",
+      "price": 7999,
+      "img": "sub-woofer",
+      "items": [
+        "Instagram mega combo",
+        "Confirm combo items on WhatsApp"
       ],
       "source": "@vijay_electronics_tpj"
     },
     {
-      "tag": "Kitchen Combo",
-      "title": "Kitchen Combo — Stove, Induction, Cooker, Mixie & More",
-      "price": 6999,
-      "onwards": true,
-      "img": "kitchen",
+      "tag": "Washing Machine",
+      "title": "Takai VM 750 — 7.5 KG Washing Machine",
+      "price": 9300,
+      "img": "sub-washing",
       "items": [
-        "3-burner LPG stove",
-        "Induction · cooker · mixie",
-        "Kadai · tawa · pan",
-        "Tamil Nadu delivery"
+        "7.5 kg",
+        "Instagram offer price ₹9,300"
       ],
       "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Car Audio",
-      "title": "Harnam Underseat Subwoofer 10\"",
-      "price": 6500,
+      "title": "Geesonic 9\" Android Player — Monsoon Offer",
+      "price": 6200,
       "img": "sub-car",
       "items": [
-        "Underseat fitment",
-        "Ask for installation details"
+        "9\" Android display",
+        "Car audio upgrade"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Subwoofer",
+      "title": "Toyotone 12\" Champion Subwoofer",
+      "price": 4200,
+      "img": "sub-woofer",
+      "items": [
+        "Champion series",
+        "Confirm box/fitting on WhatsApp"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Subwoofer",
+      "title": "Toyotone 10\" Subwoofer + L-Ported Box Combo",
+      "price": 4200,
+      "img": "sub-woofer",
+      "items": [
+        "10\" subwoofer",
+        "L-ported box included"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Subwoofer",
+      "title": "JBL 12\" OG Subwoofer + L-Ported Box",
+      "price": 8500,
+      "img": "sub-woofer",
+      "items": [
+        "Original JBL 12\"",
+        "L-ported box"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Car Audio",
+      "title": "Harnam 12V DC Basstube Amplifier",
+      "price": 999,
+      "img": "sub-car",
+      "items": [
+        "12V DC",
+        "Basstube amplifier"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Subwoofer",
+      "title": "Toyotone TTA 1060 SPL Subwoofer",
+      "price": 1600,
+      "img": "sub-woofer",
+      "items": [
+        "Powerful bass",
+        "Instagram offer"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Kitchen Combo",
+      "title": "Family Kitchen Combo",
+      "price": 6999,
+      "img": "kitchen",
+      "items": [
+        "Full family kitchen set",
+        "Confirm items on WhatsApp"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Soundbar",
+      "title": "Target TT-SST-910 Soundbar",
+      "price": 3399,
+      "img": "sub-soundbar",
+      "items": [
+        "Target soundbar",
+        "Instagram special offer"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Amplifier",
+      "title": "Samcon 5.1 Home Theatre Amplifier",
+      "price": 5699,
+      "img": "sub-amplifier",
+      "items": [
+        "5.1 amplifier",
+        "Instagram offer price ₹5,699"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Car Speaker",
+      "title": "Harnam 6.5 Inch Car Speaker Combo",
+      "price": 3499,
+      "img": "sub-car",
+      "items": [
+        "6.5\" car speakers",
+        "Combo offer"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Home Theatre",
+      "title": "Target 5.1 Home Theatre",
+      "price": 2200,
+      "img": "audio",
+      "items": [
+        "5.1 home theatre",
+        "Budget setup"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Retro Radio",
+      "title": "Toyotone Retro Radios — 4 Models",
+      "price": 599,
+      "img": "sub-speaker",
+      "items": [
+        "Models ₹599 / ₹699 / ₹799 / ₹899"
+      ],
+      "source": "@vijay_electronics_tpj",
+      "onwards": true
+    },
+    {
+      "tag": "Speaker",
+      "title": "Toyotone Pro Max Mid Bass 12\" Speaker",
+      "price": 2999,
+      "img": "sub-speaker",
+      "items": [
+        "12\" mid bass",
+        "Pro Max series"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Home Theatre",
+      "title": "5.1 Home Theatre Setup",
+      "price": 8000,
+      "img": "audio",
+      "items": [
+        "Amplifier + subwoofer + speakers",
+        "Confirm configuration on WhatsApp"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Car Audio",
+      "title": "Car Audio Upgrade Combo",
+      "price": 15000,
+      "img": "sub-car",
+      "items": [
+        "Instagram combo ₹15,000",
+        "Confirm items on WhatsApp"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Subwoofer",
+      "title": "JBL BassPro Tube Active Subwoofer",
+      "price": 16500,
+      "img": "sub-woofer",
+      "items": [
+        "Active subwoofer",
+        "BassPro Tube"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Karaoke Speaker",
+      "title": "Target Portable Karaoke Speakers",
+      "price": 549,
+      "img": "sub-speaker",
+      "items": [
+        "Portable karaoke",
+        "From ₹549"
+      ],
+      "source": "@vijay_electronics_tpj",
+      "onwards": true
+    },
+    {
+      "tag": "TV Combo",
+      "title": "Mitla 32\" Full HD TV Combo",
+      "price": 14000,
+      "img": "tv",
+      "items": [
+        "32\" Full HD TV",
+        "Combo offer"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "TV Combo",
+      "title": "24\" TV Combo",
+      "price": 7500,
+      "img": "tv",
+      "items": [
+        "24\" TV combo",
+        "Instagram offer"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Car Audio",
+      "title": "Worldtech Car Audio Combo Offer",
+      "price": 2500,
+      "img": "sub-car",
+      "items": [
+        "Worldtech combo",
+        "Confirm items on WhatsApp"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Home Theatre",
+      "title": "Zebronics Rainbow Series Home Theatre",
+      "price": 2299,
+      "img": "audio",
+      "items": [
+        "Budget home theatre",
+        "From ₹2,299"
+      ],
+      "source": "@vijay_electronics_tpj",
+      "onwards": true
+    },
+    {
+      "tag": "Tower Speaker",
+      "title": "MITLA Tower Speaker — Own Brand",
+      "price": 3100,
+      "img": "sub-speaker",
+      "items": [
+        "MITLA own brand",
+        "Tower speaker"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Audio Combo",
+      "title": "Geesonic Audio Combo",
+      "price": 7999,
+      "img": "audio",
+      "items": [
+        "Geesonic combo",
+        "Confirm items on WhatsApp"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Subwoofer",
+      "title": "Toyotone 15\" Subwoofer",
+      "price": 4599,
+      "img": "sub-woofer",
+      "items": [
+        "15\" subwoofer",
+        "Heavy bass"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Car Speaker",
+      "title": "Worldtech 6x9 Oval Car Speaker",
+      "price": 2650,
+      "img": "sub-car",
+      "items": [
+        "6x9 oval speaker",
+        "Car audio"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Car Player",
+      "title": "Geesonic GS-9040 Car MP3 Player",
+      "price": 1599,
+      "img": "sub-car",
+      "items": [
+        "Car MP3 player",
+        "Offer price"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Soundbar",
+      "title": "Zebronics 9450 5.1 Dolby Soundbar",
+      "price": 11999,
+      "img": "sub-soundbar",
+      "items": [
+        "5.1 Dolby",
+        "Zebronics 9450"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Soundbar",
+      "title": "Zebronics Juke Bar 9920",
+      "price": 24500,
+      "img": "sub-soundbar",
+      "items": [
+        "Premium soundbar",
+        "Juke Bar 9920"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Amplifier",
+      "title": "Pantech 5.1 STK IC Amplifier",
+      "price": 4499,
+      "img": "sub-amplifier",
+      "items": [
+        "STK IC",
+        "5.1 amplifier"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Cooktop",
+      "title": "Takai Infrared Cooktop",
+      "price": 3799,
+      "img": "kitchen",
+      "items": [
+        "Infrared cooktop",
+        "Kitchen upgrade"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Air Cooler",
+      "title": "Impex Air Cooler ICEON 22",
+      "price": 4999,
+      "img": "fans",
+      "items": [
+        "ICEON 22",
+        "Air cooler"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Subwoofer",
+      "title": "JBL 12\" Sub — OG Bass King",
+      "price": 4499,
+      "img": "sub-woofer",
+      "items": [
+        "Original JBL 12\"",
+        "Subwoofer only, confirm box"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Car Player",
+      "title": "Geesonic 10.1\" Android Double DIN",
+      "price": 8999,
+      "img": "sub-car",
+      "items": [
+        "10.1\" Android",
+        "Double DIN"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "TV",
+      "title": "Mitla 43\" Slim Smart TV",
+      "price": 15999,
+      "img": "tv",
+      "items": [
+        "43\" own brand TV",
+        "Slim design"
+      ],
+      "source": "@vijay_electronics_tpj"
+    },
+    {
+      "tag": "Amplifier",
+      "title": "Takai 707 Big Stereo Amplifier",
+      "price": 1499,
+      "img": "sub-amplifier",
+      "items": [
+        "Stereo amplifier",
+        "From ₹1,499"
+      ],
+      "source": "@vijay_electronics_tpj",
+      "onwards": true
+    },
+    {
+      "tag": "Car Audio",
+      "title": "Harnam 10\" Underseat Car Subwoofer",
+      "price": 6999,
+      "img": "sub-car",
+      "items": [
+        "10\" underseat",
+        "Car subwoofer"
       ],
       "source": "@vijay_electronics_tpj"
     },
@@ -136,7 +543,8 @@
       "price": null,
       "img": "sub-woofer",
       "items": [
-        "70–160W RMS, built-in amplifier",
+        "70–160W RMS",
+        "Built-in amplifier",
         "24-month warranty"
       ],
       "source": "@vijay_electronics_tpj"
@@ -147,8 +555,8 @@
       "price": null,
       "img": "sub-speaker",
       "items": [
-        "GS-205S — 500W",
-        "GS-250A — 600W"
+        "GS-205S 500W",
+        "GS-250A 600W"
       ],
       "source": "@vijay_electronics_tpj"
     }
