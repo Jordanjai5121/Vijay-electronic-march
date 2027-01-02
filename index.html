@@ -509,6 +509,21 @@ footer{margin-top:0}
  .js-reveal .reveal{opacity:1;transform:none;transition:none}
 }
 
+
+/* ===== Round 3: stable offer board click + Instagram button ===== */
+.offer-board{position:relative;z-index:3;cursor:pointer}
+.offer-board:hover .offer-track,.board-marquee:hover .offer-track,.offer-strip:hover .offer-track{animation-play-state:paused}
+.board-list a:hover{transform:none}
+.board-ctas .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:7px;position:relative;z-index:2}
+.btn-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff!important;border:none}
+.btn-ig:hover{filter:brightness(1.08);transform:none}
+.btn-ig svg{flex-shrink:0}
+.top-ig{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff!important;font-weight:800;padding:5px 12px;border-radius:999px;font-size:12.5px;white-space:nowrap}
+.top-ig:hover{filter:brightness(1.1)}
+.navlinks a.ig-link{color:#cc2366;font-weight:800}
+.foot-ig{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:11px 18px;border-radius:999px;font-weight:800}
+@media(max-width:560px){.board-ctas .btn{flex:1 1 100%}.top-ig{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -942,6 +957,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     '<div class="topbar"><div class="wrap">' +
       '<div class="loc-switch"><span>Your store:</span>'+locBtns+'</div>' +
       '<a class="top-contact" href="tel:'+cs.phone+'">📞 '+cs.name+': '+cs.phone+'</a>' +
+      igBtn('Instagram Offers','top-ig') +
     '</div></div>' +
     '<header class="site"><div class="wrap headerbar">' +
       '<a href="#/" class="logo">' +
@@ -957,6 +973,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
         '<a href="#/">Categories</a>' +
         '<a href="#/offers" class="fire">🔥 Offers</a>' +
         '<a href="#/stores">Stores</a>' +
+        '<a href="'+IG_URL+'" target="_blank" rel="noopener" class="ig-link">📸 Instagram Offers</a>' +
         (state.user ? '<a href="#/orders">My Orders</a>' : '') +
         (state.isAdmin ? '<a href="admin.html">⚙️ Admin</a>' : '') +
       '</nav>' +
@@ -981,6 +998,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
           '<div class="foot-logo">VIJAY <span>ELECTRONICS</span></div>' +
           '<p class="foot-desc">Sound, screens and home essentials at genuine wholesale prices across Trichy, Madurai and Othakadai.</p>' +
           '<p class="foot-desc"><strong style="color:#fff">Your store: '+escapeHtml(cs.name)+'</strong><br>'+escapeHtml(cs.addr)+'<br><a href="tel:'+cs.phone+'">📞 '+cs.phone+'</a></p>' +
+          igBtn('Instagram Offers — @vijay_electronics_tpj','btn btn-ig foot-ig') +
         '</div>' +
         '<div><h4>Quick Links</h4><ul>' +
           '<li><a href="#/">Home</a></li><li><a href="#/offers">Today\'s Offers</a></li>' +
@@ -1030,6 +1048,11 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   var heroTimer = null;
   var heroIndex = 0;
  
+
+  var IG_URL = 'https://www.instagram.com/vijay_electronics_tpj/';
+  var IG_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>';
+  function igBtn(label, cls){ return '<a class="'+(cls||'btn btn-ig')+'" href="'+IG_URL+'" target="_blank" rel="noopener" aria-label="Vijay Electronics Instagram offers">'+IG_ICON+'<span>'+label+'</span></a>'; }
+
   function offerBoardHtml(){
     var cs = currentStore();
     var marqueeItems = IG_OFFERS.filter(function(o){return o.price;}).map(function(o){
@@ -1039,14 +1062,15 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     var top = IG_OFFERS.slice(0,5).map(function(o){
       return '<li><a href="#/offers"><span>'+escapeHtml(o.title)+'</span><b>'+escapeHtml(igPriceText(o))+'</b></a></li>';
     }).join('');
-    return '<aside class="offer-board" data-tilt aria-label="Today\'s special offers">' +
+    return '<aside class="offer-board" id="offerBoard" aria-label="Today\'s special offers — click to view offers">' +
       '<div class="welcome">🙏 Welcome to Vijay Electronics</div>' +
       '<h2>Today\'s Special Offers</h2>' +
       '<p class="board-sub">Real offers from our Instagram @vijay_electronics_tpj · Bajaj EMI · Tamil Nadu delivery</p>' +
       '<div class="board-marquee"><div class="offer-track">'+track+'</div></div>' +
       '<ul class="board-list">'+top+'</ul>' +
-      '<div class="board-ctas"><button class="btn btn-amber" data-nav="#/offers">View All Offers</button>' +
-      '<a class="btn btn-wa" href="'+enquiryWaLink('today\'s special offers')+'" target="_blank" rel="noopener">💬 WhatsApp '+escapeHtml(cs.name)+'</a></div>' +
+      '<div class="board-ctas"><a class="btn btn-amber" href="#/offers">🔥 View Offers</a>' +
+      '<a class="btn btn-wa" href="'+enquiryWaLink('today\'s special offers')+'" target="_blank" rel="noopener">💬 WhatsApp Order — '+escapeHtml(cs.name)+'</a>' +
+      igBtn('Instagram Offers') + '</div>' +
     '</aside>';
   }
 
@@ -1698,6 +1722,13 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   }
   function wireEvents(){
     bindActions(document);
+    var offerBoard = document.getElementById('offerBoard');
+    if(offerBoard){
+      offerBoard.addEventListener('click', function(e){
+        if(e.target.closest && e.target.closest('a,button')) return;
+        nav('#/offers');
+      });
+    }
     initTilt();
     document.querySelectorAll('[data-store-select]').forEach(function(el){
       el.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); setStore(el.getAttribute('data-store-select')); });
