@@ -1756,6 +1756,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     }).join('');
     return '' +
     '<div class="pagehead"><div class="wrap">' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><button class="btn btn-outline btn-sm" data-go-back="1">← Back</button><button class="btn btn-navy btn-sm" data-nav="#/">⌂ Home</button></div>' +
       '<div class="crumbs"><a href="#/">Home</a> / <a href="'+groupHash(p.group,{cat:p.category})+'">'+escapeHtml(p.category)+'</a> / '+escapeHtml(p.name)+'</div>' +
     '</div></div>' +
     '<div class="wrap pdp">' +
@@ -2086,7 +2087,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     '<p style="color:var(--muted);margin:0 0 12px">SKU: '+p.sku+' · '+(p.stock>0?'✓ In stock':'Ask stock on WhatsApp')+'</p>'+
     '<div class="pm-price">'+money(p.price)+(p.mrp>p.price?' <span class="pdp-mrp">'+money(p.mrp)+'</span> <span class="pdp-disc">'+disc+'% off</span>':'')+'</div>'+
     '<div class="qtybox" id="pmQty" data-qty="1" style="margin-top:16px"><button data-pm-step="-1">−</button><span>1</span><button data-pm-step="1">+</button></div>'+
-    '<div class="pm-actions"><button class="btn btn-outline" id="pmAdd">Add to Cart</button>'+
+    '<div class="pm-actions"><button class="btn btn-outline" data-close-modal="1">← Back</button><button class="btn btn-outline" id="pmAdd">Add to Cart</button>'+
     '<a class="btn btn-wa" id="pmWa" href="'+productWaLink(p,1)+'" target="_blank" rel="noopener">💬 Order on WhatsApp</a>'+
     '<button class="btn btn-navy" data-nav="#/product/'+p.id+'">Full Details</button></div>'+
     '<p style="color:var(--muted);font-size:13px;margin-top:16px">💳 Bajaj EMI · 🚚 TN delivery / store pickup · 🛡️ Brand warranty</p></div></div></div>';
@@ -2160,9 +2161,18 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
 
   var scrollToListing = false;
   var focusGroupSearch = false;
+  var scrollPositions = {};
+  var lastHash = location.hash || '#/';
+  var returnHash = '#/';
+  function goBack(){ if(window.history.length>1){ window.history.back(); } else { nav(returnHash||'#/'); } }
   function render(){
     var prevRoute = state.route || {};
     var prevScrollY = window.scrollY || 0;
+    if(lastHash) scrollPositions[lastHash] = prevScrollY;
+    var newHash = location.hash || '#/';
+    if(prevRoute.name && prevRoute.name!=='product' && parseHash().name==='product'){ returnHash = lastHash || '#/'; }
+    lastHash = newHash;
+    closeModal();
     state.route = parseHash();
     clearInterval(heroTimer);
     var body = document.getElementById('app');
@@ -2194,6 +2204,8 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       scrollToListing = false;
     } else if(samePage && prevRoute.name && prevRoute.name!=='loading'){
       window.scrollTo(0, prevScrollY);
+    } else if(typeof scrollPositions[newHash]==='number' && state.route.name!=='product'){
+      window.scrollTo(0, scrollPositions[newHash]);
     } else {
       window.scrollTo(0,0);
     }
@@ -2293,7 +2305,13 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       });
     });
     root.querySelectorAll('[data-nav]').forEach(function(el){
-      el.addEventListener('click', function(){ nav(el.getAttribute('data-nav')); });
+      el.addEventListener('click', function(){ closeModal(); nav(el.getAttribute('data-nav')); });
+    });
+    root.querySelectorAll('[data-go-back]').forEach(function(el){
+      el.addEventListener('click', function(){ closeModal(); goBack(); });
+    });
+    root.querySelectorAll('[data-close-modal]').forEach(function(el){
+      el.addEventListener('click', function(){ closeModal(); });
     });
     root.querySelectorAll('[data-add]').forEach(function(el){
       el.addEventListener('click', function(e){ e.stopPropagation(); addToCart(el.getAttribute('data-add'),1); });
