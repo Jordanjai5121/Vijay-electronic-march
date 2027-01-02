@@ -865,6 +865,28 @@ footer{background:linear-gradient(180deg,#17233b,#0b1220)}
 .logo:hover .logo-letter{animation-duration:.55s,1s}
 @media(max-width:600px){.logo{gap:7px;padding:6px 10px 6px 7px}.logo-mark-wrap{width:42px;height:42px}.logo-mark-wrap .logo-img{height:42px}.logo-word-main{font-size:20px}.logo-word-sub{font-size:8.5px;letter-spacing:.34em}}
 @media (prefers-reduced-motion: reduce){.logo-letter{animation:none;opacity:1;transform:none}}
+/* Offer tiles: no running panel, clickable detail tab */
+.offer-strip,.board-marquee{display:none!important}
+.deal-card,.ig-card{cursor:pointer}
+.deal-card{overflow:hidden;padding:0}
+.deal-card img.deal-img{width:100%;height:132px;object-fit:cover;display:block}
+.deal-card .deal-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.deal-card:hover,.ig-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(0,0,0,.45)}
+.offer-detail{max-width:820px!important;padding:0!important;overflow:hidden;animation:offerTabIn .38s cubic-bezier(.2,.9,.25,1.15)}
+@keyframes offerTabIn{from{opacity:0;transform:translateY(34px) scale(.96)}to{opacity:1;transform:none}}
+.offer-detail .od-grid{display:grid;grid-template-columns:1.05fr .95fr}
+.offer-detail .od-photo{min-height:380px;background:#f1f5fa}
+.offer-detail .od-photo img{width:100%;height:100%;min-height:380px;object-fit:cover;display:block;animation:odZoom .6s ease both}
+@keyframes odZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.offer-detail .od-body{padding:28px;color:var(--ink)}
+.offer-detail .od-body h3{color:var(--navy);font-size:24px;line-height:1.3}
+.od-tabs{display:flex;gap:6px;background:#f3f0e9;border-radius:999px;padding:4px;margin:18px 0 14px}
+.od-tabs button{flex:1;padding:9px;border-radius:999px;font-weight:800;color:var(--muted);transition:.25s}
+.od-tabs button.active{background:#111;color:#ffcf3f;transform:translateY(-1px)}
+.od-pane{animation:odPane .3s ease both;color:#444;line-height:1.65}
+@keyframes odPane{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.offer-detail .od-grid{grid-template-columns:1fr}.offer-detail .od-photo,.offer-detail .od-photo img{min-height:230px}.deal-card img.deal-img{height:150px}}
+@media(prefers-reduced-motion:reduce){.offer-detail,.offer-detail .od-photo img,.od-pane{animation:none!important}}
 </style>
 </head>
 <body>
@@ -968,12 +990,16 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   }
   function offerImage(o){
     var t = ((o.title||'')+' '+(o.tag||'')).toLowerCase();
-    if(/kitchen|stove|mixie|mixer|cooker/.test(t)) return pickAsset('sub-stove', o.title);
-    if(/woofer|sub/.test(t)) return pickAsset('sub-woofer', o.title);
     if(/soundbar/.test(t)) return pickAsset('sub-soundbar', o.title);
-    if(/theatre|theater|amplifier|speaker|audio/.test(t)) return pickAsset('audio', o.title);
+    if(/portable|bluetooth speaker|takai/.test(t)) return pickAsset('sub-speaker', o.title);
+    if(/kitchen|stove|mixie|mixer|cooker/.test(t)) return pickAsset('sub-stove', o.title);
     if(/\btv\b|television/.test(t)) return pickAsset('tv', o.title);
-    return pickAsset('misc', o.title);
+    if(/mitla|pantech|amplifier|\bamp\b/.test(t)) return pickAsset('sub-amplifier', o.title);
+    if(/theatre|theater|home theatre|home theater/.test(t)) return pickAsset('audio', o.title);
+    if(/woofer|subwoofer|bass tube|\bsub\b/.test(t)) return pickAsset('sub-woofer', o.title);
+    if(/car|underseat/.test(t)) return pickAsset('sub-car', o.title);
+    if(/speaker|audio/.test(t)) return pickAsset('sub-speaker', o.title);
+    return pickAsset(ASSET_COUNT[o.img] ? o.img : 'misc', o.title);
   }
 
   /* Real offers posted on Instagram @vijay_electronics_tpj (extracted 2 Jan 2027).
@@ -1411,10 +1437,6 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
 
   function offerBoardHtml(){
     var cs = currentStore();
-    var marqueeItems = IG_OFFERS.filter(function(o){return o.price;}).map(function(o){
-      return '🔥 '+o.title+' — '+igPriceText(o);
-    }).concat(['💳 Bajaj EMI available','🚚 Tamil Nadu delivery','📍 Trichy · Madurai · Othakadai']);
-    var track = marqueeItems.concat(marqueeItems).map(function(t){return '<span>'+escapeHtml(t)+'</span>';}).join('');
     var top = IG_OFFERS.slice(0,5).map(function(o){
       return '<li><a href="#/offers"><span>'+escapeHtml(o.title)+'</span><b>'+escapeHtml(igPriceText(o))+'</b></a></li>';
     }).join('');
@@ -1422,7 +1444,6 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       '<div class="welcome">🙏 Welcome to Vijay Electronics</div>' +
       '<h2>Today\'s Special Offers</h2>' +
       '<p class="board-sub">Real offers from our Instagram @vijay_electronics_tpj · Bajaj EMI · Tamil Nadu delivery</p>' +
-      '<div class="board-marquee"><div class="offer-track">'+track+'</div></div>' +
       '<ul class="board-list">'+top+'</ul>' +
       '<div class="board-ctas"><a class="btn btn-amber" href="#/offers">🔥 View Offers</a>' +
       '<a class="btn btn-wa" href="'+enquiryWaLink('today\'s special offers')+'" target="_blank" rel="noopener">💬 WhatsApp Order</a>' +
@@ -1465,13 +1486,14 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   var homeQuery = '';
   var homeSort = 'relevance';
   function igCard(o, idx){
-    return '<div class="ig-card reveal">' +
-      '<div data-offer-lightbox="'+(idx||0)+'" style="cursor:zoom-in" title="View offer poster">' + photoSlot(pickAsset(o.img, o.title), ICONS.box, 'offer-photo', ASSETS.audio[0]) + '</div>' +
-      '<div class="ig-body"><div class="ig-tag">📸 '+escapeHtml(o.tag)+'</div>' +
+    var realIdx = IG_OFFERS.indexOf(o); if(realIdx<0) realIdx = idx||0;
+    return '<div class="ig-card reveal" data-offer-lightbox="'+realIdx+'" role="button" tabindex="0" title="View offer details">' +
+      '<div>' + photoSlot(offerImage(o), ICONS.box, 'offer-photo', ASSETS.audio[0]) + '</div>' +
+      '<div class="ig-body"><div class="ig-tag">🔥 '+escapeHtml(o.tag)+'</div>' +
       '<h3>'+escapeHtml(o.title)+'</h3>' +
       '<div class="ig-price'+(o.price?'':' enquiry')+'">'+escapeHtml(igPriceText(o))+'</div>' +
       '<ul class="ig-items">'+o.items.map(function(it){return '<li>✓ '+escapeHtml(it)+'</li>';}).join('')+'</ul>' +
-      '<a class="btn btn-wa btn-block" href="'+igWaLink(o)+'" target="_blank" rel="noopener">💬 '+(o.price?'Order':'Price Enquiry')+' on WhatsApp</a></div></div>';
+      '<a class="btn btn-wa btn-block" href="'+igWaLink(o)+'" target="_blank" rel="noopener">💬 WhatsApp Order</a></div></div>';
   }
   function renderInstagramSection(limit){
     var list = limit ? IG_OFFERS.slice(0,limit) : IG_OFFERS;
@@ -1494,11 +1516,13 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     return '<nav class="cat-strip" aria-label="Categories"><div class="wrap">'+chips+'</div></nav>';
   }
   function offerBannerBelowHtml(){
-    var cs = currentStore();
-    var deals = IG_OFFERS.filter(function(o){return o.price;}).slice(0,4).map(function(o,idx){
-      return '<div class="deal-card"><span class="deal-tag">🔥 '+escapeHtml(o.tag)+'</span><h3>'+escapeHtml(o.title)+'</h3>' +
+    var deals = IG_OFFERS.filter(function(o){return o.price;}).slice(0,4).map(function(o){
+      var idx = IG_OFFERS.indexOf(o);
+      return '<div class="deal-card" data-offer-lightbox="'+idx+'" role="button" tabindex="0" title="View offer details">' +
+        '<img class="deal-img" src="'+offerImage(o)+'" alt="'+escapeHtml(o.title)+'" loading="lazy">' +
+        '<div class="deal-body"><span class="deal-tag">🔥 '+escapeHtml(o.tag)+'</span><h3>'+escapeHtml(o.title)+'</h3>' +
         '<div class="deal-price">'+escapeHtml(igPriceText(o))+'</div>' +
-        '<a class="btn btn-wa" href="'+igWaLink(o)+'" target="_blank" rel="noopener">💬 Order — '+escapeHtml(cs.name)+'</a></div>';
+        '<a class="btn btn-wa" href="'+igWaLink(o)+'" target="_blank" rel="noopener">💬 WhatsApp Order</a></div></div>';
     }).join('');
     return '<section class="offer-banner-below"><div class="wrap">' +
       '<div class="offer-banner-card"><div><span style="font-weight:850;letter-spacing:.08em;font-size:12px">⚡ VIJAY ELECTRONICS SPECIAL OFFERS</span>' +
@@ -1518,17 +1542,12 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     }).join('');
 
 
-    var cs = currentStore();
-    var stripItems = IG_OFFERS.filter(function(o){return o.price;}).map(function(o){return '🔥 '+o.title+' — '+igPriceText(o);})
-      .concat(['💳 Bajaj EMI available','🚚 Tamil Nadu delivery','📍 Trichy · Madurai · Othakadai','💬 WhatsApp ordering available']);
-    var strip = stripItems.concat(stripItems).map(function(t){return '<span>'+escapeHtml(t)+'</span>';}).join('');
     return '' +
     '<section class="pad reveal home-categories" style="padding-top:26px;padding-bottom:10px"><div class="wrap">' +
       '<div class="sec-head"><div><h2>Shop by Category</h2><p>Wholesale prices · order on WhatsApp</p></div></div>' +
       '<div class="poster-grid">'+groupCards+'</div>' +
     '</div></section>' +
     offerBannerBelowHtml() +
-    '<div class="offer-strip" style="margin-top:18px"><div class="offer-track">'+strip+'</div></div>' +
     '<section class="pad reveal" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="sec-head"><div><h2>Brands We Sell</h2><p>Audio-first range, genuine products with warranty support</p></div></div><div class="brands-row"><button class="brand-btn" data-nav="#/brand/TOYOTONE">TOYOTONE</button><button class="brand-btn" data-nav="#/brand/JBL">JBL</button><button class="brand-btn" data-nav="#/brand/ZEBRONICS">ZEBRONICS</button><button class="brand-btn" data-nav="#/brand/GEESONIC">GEESONIC</button><button class="brand-btn" data-nav="#/brand/TAKAI">TAKAI</button><button class="brand-btn" data-nav="#/brand/MITLA">MITLA</button><button class="brand-btn" data-nav="#/brand/TARGET">TARGET</button><button class="brand-btn" data-nav="#/brand/HARNAM">HARNAM</button><button class="brand-btn" data-nav="#/brand/WORLDTECH">WORLDTECH</button><button class="brand-btn" data-nav="#/brand/IMPEX">IMPEX</button><button class="brand-btn" data-nav="#/brand/BAJAJ">BAJAJ</button><button class="brand-btn" data-nav="#/brand/PIONEER">PIONEER</button></div></div></section>' +
     renderInstagramSection(8) +
     '<section class="pad reveal" style="padding-top:0"><div class="wrap">' +
@@ -1693,7 +1712,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
         '<h3>'+o.title+'</h3>' +
         '<div class="price">'+o.price+'</div>' +
         '<ul class="offer-list">'+o.items.map(function(it){return '<li>✓ '+escapeHtml(it)+'</li>';}).join('')+'</ul>' +
-        '<a class="btn btn-wa btn-block" href="'+offerWaLink(o)+'" target="_blank" rel="noopener">💬 Order This Offer on WhatsApp</a>' +
+        '<a class="btn btn-wa btn-block" href="'+offerWaLink(o)+'" target="_blank" rel="noopener">💬 WhatsApp Order</a>' +
       '</div>';
     }).join('');
     return '<div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / Offers</div><h1>Today\'s Offers</h1>' +
@@ -2004,13 +2023,28 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   }
   function openOfferLightbox(idx){
     var o=IG_OFFERS[idx]; if(!o) return; var bg=document.getElementById('modalBg');
-    bg.innerHTML='<div class="modal lightbox" role="dialog" aria-modal="true"><button class="modal-close" data-close-modal="1" style="z-index:2;background:#fff;border-radius:50%;width:38px;height:38px">×</button>'+
-    '<img src="'+pickAsset(o.img,o.title)+'" alt=""><div class="lightbox-body"><div class="ig-tag">📸 '+escapeHtml(o.tag)+' · Instagram Offer</div>'+
+    bg.innerHTML='<div class="modal offer-detail" role="dialog" aria-modal="true" aria-label="Offer details"><button class="modal-close" data-close-modal="1" style="z-index:2;background:#fff;border-radius:50%;width:38px;height:38px">×</button>'+
+    '<div class="od-grid"><div class="od-photo"><img src="'+offerImage(o)+'" alt="'+escapeHtml(o.title)+'"></div>'+
+    '<div class="od-body"><div class="ig-tag">🔥 '+escapeHtml(o.tag)+' · Instagram Offer</div>'+
     '<h3>'+escapeHtml(o.title)+'</h3><div class="ig-price'+(o.price?'':' enquiry')+'">'+escapeHtml(igPriceText(o))+'</div>'+
-    '<ul class="ig-items" style="margin:12px 0 18px">'+o.items.map(function(it){return '<li>✓ '+escapeHtml(it)+'</li>';}).join('')+'</ul>'+
-    '<div class="pm-actions"><a class="btn btn-wa" href="'+igWaLink(o)+'" target="_blank" rel="noopener">💬 Order on WhatsApp</a>'+igBtn('Instagram Offers')+'</div></div></div>';
+    '<div class="od-tabs"><button class="active" data-od-tab="details">Details</button><button data-od-tab="includes">Includes</button></div>'+
+    '<div class="od-pane" id="odPane"><p>Real offer from our Instagram @vijay_electronics_tpj. Tap WhatsApp Order and choose your store — Trichy, Madurai or Othakadai — your order goes to that store only.</p><p>💳 Bajaj EMI · 🚚 Tamil Nadu delivery / store pickup · 🛡️ Warranty as per brand</p></div>'+
+    '<div class="pm-actions"><a class="btn btn-wa" href="'+igWaLink(o)+'" target="_blank" rel="noopener">💬 WhatsApp Order</a>'+igBtn('Instagram Offers')+'</div></div></div></div>';
     bg.classList.add('open');
     bg.querySelector('[data-close-modal]').addEventListener('click',closeModal);
+    bg.querySelectorAll('[data-od-tab]').forEach(function(t){
+      t.addEventListener('click',function(){
+        bg.querySelectorAll('[data-od-tab]').forEach(function(x){x.classList.remove('active');});
+        t.classList.add('active');
+        var pane=document.getElementById('odPane');
+        pane.style.animation='none'; void pane.offsetWidth; pane.style.animation='';
+        if(t.getAttribute('data-od-tab')==='includes'){
+          pane.innerHTML='<ul class="ig-items">'+o.items.map(function(it){return '<li>✓ '+escapeHtml(it)+'</li>';}).join('')+'</ul>';
+        } else {
+          pane.innerHTML='<p>Real offer from our Instagram @vijay_electronics_tpj. Tap WhatsApp Order and choose your store — Trichy, Madurai or Othakadai — your order goes to that store only.</p><p>💳 Bajaj EMI · 🚚 Tamil Nadu delivery / store pickup · 🛡️ Warranty as per brand</p>';
+        }
+      });
+    });
   }
   function openCartDrawer(){
     var t=cartTotals(); var cs=currentStore(); var bg=document.getElementById('modalBg');
@@ -2181,7 +2215,13 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       el.addEventListener('click', function(){ openProductModal(el.getAttribute('data-product-modal')); });
     });
     root.querySelectorAll('[data-offer-lightbox]').forEach(function(el){
-      el.addEventListener('click', function(){ openOfferLightbox(parseInt(el.getAttribute('data-offer-lightbox'),10)); });
+      el.addEventListener('click', function(e){
+        if(e.target.closest && e.target.closest('a,button')) return;
+        openOfferLightbox(parseInt(el.getAttribute('data-offer-lightbox'),10));
+      });
+      el.addEventListener('keydown', function(e){
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openOfferLightbox(parseInt(el.getAttribute('data-offer-lightbox'),10)); }
+      });
     });
     root.querySelectorAll('[data-cat-poster]').forEach(function(el){
       el.addEventListener('click', function(e){
