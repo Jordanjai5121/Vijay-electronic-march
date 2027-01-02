@@ -2689,22 +2689,8 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       if(res.data.session){
         return refreshSession().then(function(){ return ensureProfile(fullName,mobile); }).then(function(){ return refreshSession(); }).then(function(){ toast('Account created','Welcome to Vijay Electronics'); closeModal(); render(); });
       }
-      toast('Account created — check your email','Confirm the email link, then login. Or use Phone OTP login.');
+      toast('Account created — check your email','Confirm the email link, then login. Or use WhatsApp Verify.');
       closeModal();
-    });
-  }
-  function sendPhoneOtp(phoneRaw, fullName){
-    var phone=normalizePhone(phoneRaw);
-    if(!phone){ toast('Enter valid 10-digit mobile number',''); return Promise.resolve(false); }
-    return sb.auth.signInWithOtp({phone:phone, options:{data:{full_name:fullName||'', mobile:phone}}}).then(function(res){
-      if(res.error){ toast('OTP send failed', res.error.message); return false; }
-      toast('OTP sent','Enter the OTP received on '+phone); return phone;
-    });
-  }
-  function verifyPhoneOtp(phone, token, fullName){
-    return sb.auth.verifyOtp({phone:phone, token:String(token||'').trim(), type:'sms'}).then(function(res){
-      if(res.error){ toast('OTP verification failed', res.error.message); return; }
-      return refreshSession().then(function(){ return ensureProfile(fullName, phone); }).then(function(){ return refreshSession(); }).then(function(){ toast('Welcome','Logged in with mobile OTP'); closeModal(); render(); });
     });
   }
   function doLogout(){
@@ -2724,29 +2710,32 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   function renderLoginTab(bg){
     bg.innerHTML = '<div class="modal">' +
       '<span class="modal-close" id="modalClose">✕</span>' +
-      '<div class="modal-tabs"><button class="active" data-mtab="phone">Mobile OTP</button><button data-mtab="login">Email Login</button><button data-mtab="register">Register</button></div>' +
+      '<div class="modal-tabs"><button class="active" data-mtab="phone">WhatsApp Verify</button><button data-mtab="login">Email Login</button><button data-mtab="register">Register</button></div>' +
       '<div id="modalBody"></div>' +
     '</div>';
     document.getElementById('modalClose').addEventListener('click', closeModal);
     function showPhone(){
       var mbody=document.getElementById('modalBody');
-      mbody.innerHTML='<h3>Login / Register with Mobile OTP</h3><p>Enter your mobile number. We will send an OTP by SMS.</p>' +
-        '<div class="field"><label>Full Name (new customers)</label><input type="text" id="pName" autocomplete="name"></div>' +
-        '<div class="field"><label>Mobile Number</label><input type="tel" id="pMobile" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" autocomplete="tel"></div>' +
-        '<button class="btn btn-amber btn-block" id="sendOtpBtn">Send OTP</button>' +
-        '<div id="otpBox" style="display:none;margin-top:14px"><div class="field"><label>Enter OTP</label><input type="text" id="pOtp" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="OTP"></div>' +
-        '<button class="btn btn-navy btn-block" id="verifyOtpBtn">Verify OTP &amp; Login</button></div>';
-      var sentPhone=null;
-      document.getElementById('sendOtpBtn').addEventListener('click', function(){
-        var btn=this; btn.disabled=true; btn.textContent='Sending OTP…';
-        sendPhoneOtp(document.getElementById('pMobile').value, document.getElementById('pName').value.trim()).then(function(phone){
-          btn.disabled=false; btn.textContent='Resend OTP';
-          if(phone){ sentPhone=phone; document.getElementById('otpBox').style.display='block'; document.getElementById('pOtp').focus(); }
-        });
-      });
-      document.getElementById('verifyOtpBtn').addEventListener('click', function(){
-        if(!sentPhone){ toast('Send OTP first',''); return; }
-        verifyPhoneOtp(sentPhone, document.getElementById('pOtp').value, document.getElementById('pName').value.trim());
+      var pending=null;
+      try{ pending=JSON.parse(localStorage.getItem('ve-wa-verify')||'null'); }catch(e){}
+      mbody.innerHTML='<h3>Verify on WhatsApp — Free</h3><p>No SMS OTP. Enter your name and mobile, tap the button, and send the ready message from your WhatsApp. Our store team will confirm your number on WhatsApp.</p>' +
+        '<div class="field"><label>Full Name</label><input type="text" id="pName" autocomplete="name" value="'+escapeHtml(pending&&pending.name||'')+'"></div>' +
+        '<div class="field"><label>Mobile Number (WhatsApp)</label><input type="tel" id="pMobile" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" autocomplete="tel" value="'+escapeHtml(pending&&pending.mobile||'')+'"></div>' +
+        '<button class="btn btn-wa btn-block" id="waVerifyBtn">💬 Verify on WhatsApp</button>' +
+        '<div id="waCodeBox" style="display:none;margin-top:14px;text-align:center"><p style="margin:0 0 6px">Your verification code</p><div id="waCode" style="font-size:28px;font-weight:800;letter-spacing:4px"></div><p style="color:var(--muted)">Code is included in the WhatsApp message. Store confirm pannuvaanga — this is not automatic login.</p></div>' +
+        (pending?'<p style="margin-top:12px;color:var(--muted)">Pending verification saved on this device: <b>'+escapeHtml(pending.code||'')+'</b> for '+escapeHtml(pending.mobile||'')+'</p>':'');
+      document.getElementById('waVerifyBtn').addEventListener('click', function(){
+        var name=document.getElementById('pName').value.trim();
+        var phone=normalizePhone(document.getElementById('pMobile').value);
+        if(!name){ toast('Enter your name',''); return; }
+        if(!phone){ toast('Enter valid 10-digit mobile number',''); return; }
+        var code=String(Math.floor(100000+Math.random()*900000));
+        var record={name:name,mobile:phone,code:code,status:'pending_store_confirmation',created_at:new Date().toISOString()};
+        try{ localStorage.setItem('ve-wa-verify',JSON.stringify(record)); }catch(e){}
+        document.getElementById('waCode').textContent=code;
+        document.getElementById('waCodeBox').style.display='block';
+        var msg='VIJAY VERIFY '+code+'\nName: '+name+'\nMobile: '+phone+'\nHello Vijay Electronics, please confirm my WhatsApp verification.';
+        openStoreModal(msg);
       });
     }
     function showLogin(){
@@ -2759,7 +2748,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     }
     function showRegister(){
       var mbody=document.getElementById('modalBody');
-      mbody.innerHTML='<h3>Create your account</h3><p>Mobile OTP is easiest. Email registration needs email confirmation.</p>' +
+      mbody.innerHTML='<h3>Create your account</h3><p>WhatsApp Verify is free and easy. Email registration needs email confirmation.</p>' +
         '<div class="field"><label>Full Name</label><input type="text" id="rName"></div>' +
         '<div class="field"><label>Mobile Number</label><input type="tel" id="rMobile"></div>' +
         '<div class="field"><label>Email</label><input type="email" id="rEmail"></div>' +
