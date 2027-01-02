@@ -689,6 +689,36 @@ header.site{background:linear-gradient(90deg,#06142c,#0d2650 60%,#123a7a);border
 @media(max-width:600px){.prod-grid{grid-template-columns:repeat(2,1fr);gap:9px}.prod-thumb{height:96px}.deal-row{grid-template-columns:1fr}.poster-grid{grid-template-columns:repeat(2,1fr)}.offer-banner-below{margin-top:-34px}.offer-banner-card h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){body::before,body::after,.hero-evergreen::after{animation:none!important}}
 
+
+/* ===== INTERNATIONAL REDESIGN 2027-01-02: fresh Vijay identity, old moving bg removed ===== */
+body::before,body::after,.hero-evergreen::after{display:none!important;content:none!important;animation:none!important}
+body{background:#f6f7f9}
+header.site{background:#070b14;border-bottom:2px solid #f5a300}
+.logo .mark{font-family:Sora,sans-serif;font-weight:900;letter-spacing:.04em;font-size:26px;color:#fff}
+.logo .mark span{color:#f5a300}.logo .tag{letter-spacing:.32em;color:#9fb0cc}
+.topbar{background:#f5a300;color:#141414}.topbar a{color:#141414;font-weight:800}
+.cat-strip{background:#0d1424}
+.hero-evergreen{background:radial-gradient(900px 480px at 82% 20%,rgba(245,163,0,.28),transparent 60%),linear-gradient(115deg,#05080f,#0b1220 55%,#131c30)}
+.hero-evergreen .hero-bg img{opacity:.22}
+.hero-glass{background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding:10px 0}
+.hero-glass h1{font-size:clamp(38px,5.4vw,64px);font-weight:900;letter-spacing:-.02em;line-height:1.02}
+.hero-glass h1 em{color:#f5a300}
+.hero-product{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 34px 80px -30px rgba(0,0,0,.8)}
+.hero-product img{width:100%;height:340px;object-fit:cover;display:block}
+.hero-product .hp-tag{position:absolute;left:16px;bottom:16px;background:rgba(5,8,15,.82);color:#fff;border:1px solid rgba(245,163,0,.6);border-radius:14px;padding:12px 16px}
+.hero-product .hp-tag b{color:#f5a300;font-size:22px}
+.offer-board{border-radius:20px}
+.prod-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.prod-card{border-radius:16px;background:#fff}
+.prod-thumb{height:180px}
+.prod-name{font-size:15px;min-height:42px}.prod-price{font-size:20px}
+.sec-head h2{font-size:30px;font-weight:900;letter-spacing:-.01em}
+.brands-row{display:flex;flex-wrap:wrap;gap:10px}
+.brands-row span{background:#0d1424;color:#fff;font-weight:850;letter-spacing:.04em;padding:12px 20px;border-radius:12px;border:1px solid #22304d}
+.brands-row span:nth-child(odd){background:#fff;color:#0d1424;border-color:#d9dee8}
+.offer-banner-card{background:linear-gradient(95deg,#0d1424,#1a2742);border:1px solid #f5a300}
+@media(max-width:980px){.hero-product img{height:260px}}
+@media(max-width:600px){.prod-grid{grid-template-columns:repeat(2,1fr)}.prod-thumb{height:128px}.hero-glass h1{font-size:36px}}
 </style>
 </head>
 <body>
@@ -1250,9 +1280,9 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       '<div class="hero-overlay"><div class="wrap hero-grid">' +
         '<div class="hero-glass">' +
           '<div class="eyebrow">⚡ Wholesale Prices · Trichy · Madurai · Othakadai</div>' +
-          '<h1 class="kinetic"><span class="kw">Sound,</span> <span class="kw">Screens</span> <span class="kw">&amp;</span> <span class="kw">Home</span> <span class="kw">Essentials</span> <span class="kw">at</span> <span class="kw"><em>Genuine Prices</em></span></h1>' +
+          '<div style="font-weight:900;letter-spacing:.34em;color:#f5a300;font-size:13px">VIJAY ELECTRONICS</div><h1>Feel The <em>Bass.</em><br>Own The Sound.</h1>' +
           '<div class="typing-line"><span id="typingText">LED TVs &amp; Smart TVs</span><span class="typing-cursor"></span></div>' +
-          '<p>LED TVs, home theatres, amplifiers, subwoofers, fans and home appliances at wholesale prices. Order on WhatsApp from your nearest store — Bajaj EMI and Tamil Nadu delivery available.</p>' +
+          '<p>South India\'s sound destination — subwoofers, home theatres, soundbars, car audio, TVs &amp; home essentials at wholesale prices. 30+ years · 500+ dealers · 3 stores.</p>' +
           '<div class="hero-ctas"><button class="btn btn-amber" data-scroll-shop="1">🛒 Shop Now</button>' +
           '<a class="btn btn-wa" href="'+enquiryWaLink('')+'" target="_blank" rel="noopener">💬 Order on WhatsApp — '+escapeHtml(cs.name)+'</a></div>' +
           '<div class="hero-trust"><span>💳 Bajaj EMI</span><span>🚚 TN Delivery</span><span>🛡️ Brand Warranty</span><span>📍 3 Stores</span></div>' +
@@ -1262,7 +1292,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
           '<div class="stat"><b data-count="25" data-suffix="k+">0</b><span>Instagram Followers</span></div>' +
           '<div class="stat"><b>Wholesale</b><span>Prices</span></div></div>' +
         '</div>' +
-        offerBoardHtml() +
+        '<div><div class="hero-product"><img src="assets/cat/sub-woofer-1.jpg" alt="Subwoofer"><div class="hp-tag">🔊 MITLA 5.1 Home Theatre<br><b>₹11,000</b> <span style="color:#cbd5e1">· Instagram offer</span></div></div><div style="height:16px"></div>' + offerBoardHtml() + '</div>' +
       '</div></div>' +
     '</section>' +
     '<div class="trust-strip"><div class="wrap">' +
@@ -1391,6 +1421,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       '<select id="homeSort" aria-label="Sort products"><option value="relevance">Sort: Relevance</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="discount">Best Discount</option></select></div>' +
       '<div id="homeProducts">'+homeProductsInner()+'</div>' +
     '</div></section>' +
+    '<section class="pad reveal" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="sec-head"><div><h2>Brands We Sell</h2><p>Audio-first range, genuine products with warranty support</p></div></div><div class="brands-row"><span>TOYOTONE</span><span>JBL</span><span>ZEBRONICS</span><span>GEESONIC</span><span>TAKAI</span><span>MITLA</span><span>TARGET</span><span>HARNAM</span><span>WORLDTECH</span><span>IMPEX</span><span>BAJAJ</span><span>PIONEER</span></div></div></section>' +
     '<section class="pad reveal" style="padding-bottom:0"><div class="wrap">' +
       '<div class="sec-head"><div><h2>Choose Your Store Location</h2><p>Orders and enquiries go only to your selected store WhatsApp.</p></div></div>' +
       '<div class="location-grid">'+locationCards+'</div>' +
