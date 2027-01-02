@@ -1279,7 +1279,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
           // First login after email confirmation — the signup-time insert couldn't
           // run without a session, so create the profile now instead.
           return sb.from('profiles').insert({
-            id: state.user.id, email: state.user.email || null,
+            id: state.user.id, email: (state.user.email&&state.user.email.indexOf('@customers.vijayshopping.com')===-1)?state.user.email:null,
             full_name: meta.full_name || 'Customer', mobile: meta.mobile || state.user.phone || null
           }).select().single().then(function(created){
             state.profile = created.data || null;
@@ -1839,7 +1839,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     }
     var prefillName = state.profile ? state.profile.full_name : '';
     var prefillMobile = state.profile ? state.profile.mobile : '';
-    var prefillEmail = state.profile ? state.profile.email : (state.user.email||'');
+    var prefillEmail = state.profile ? (state.profile.email||'') : ((state.user.email&&state.user.email.indexOf('@customers.vijayshopping.com')===-1)?state.user.email:'');
     var storeOptions = STORES.map(function(s,i){
       return '<div class="paymethod'+(s.id===selectedStoreId?' active':'')+'" data-store="'+s.id+'">'+s.name+'</div>';
     }).join('');
@@ -2671,7 +2671,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   }
   function ensureProfile(fullName, mobile){
     if(!state.user) return Promise.resolve();
-    var row={id:state.user.id, full_name:fullName|| (state.user.user_metadata&&state.user.user_metadata.full_name) || 'Customer', email:state.user.email||null, mobile:mobile||state.user.phone||null};
+    var row={id:state.user.id, full_name:fullName|| (state.user.user_metadata&&state.user.user_metadata.full_name) || 'Customer', email:(state.user.email&&state.user.email.indexOf('@customers.vijayshopping.com')===-1)?state.user.email:null, mobile:mobile||state.user.phone||null};
     return sb.from('profiles').upsert(row,{onConflict:'id'}).then(function(r){ if(r.error) console.error(r.error); });
   }
   function doLogin(email, password){
@@ -2715,6 +2715,45 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       closeModal();
     });
   }
+  function mobileEmail(phone){ return phone.replace(/\D/g,'').slice(-10)+'@customers.vijayshopping.com'; }
+  function doMobileLogin(mobile, password){
+    var phone=normalizePhone(mobile);
+    if(!phone){ toast('Enter valid 10-digit mobile number',''); return; }
+    if(!password){ toast('Enter your password',''); return; }
+    return sb.auth.signInWithPassword({email:mobileEmail(phone), password:password}).then(function(res){
+      if(res.error){ toast('Login failed','Mobile number or password wrong. New customer na Register pannunga.'); return; }
+      return refreshSession().then(function(){ toast('Welcome back', state.profile ? state.profile.full_name : ''); closeModal(); render(); });
+    });
+  }
+  function doMobileRegister(name, mobile, password){
+    var phone=normalizePhone(mobile);
+    if(!name){ toast('Enter your name',''); return Promise.resolve(false); }
+    if(!phone){ toast('Enter valid 10-digit mobile number',''); return Promise.resolve(false); }
+    if(!password || password.length<6){ toast('Password minimum 6 characters',''); return Promise.resolve(false); }
+    return fetch('/api/mobile-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,mobile:phone,password:password})})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ return {status:r.status,data:d}; }); })
+      .then(function(out){
+        if(out.status===201){
+          return sb.auth.signInWithPassword({email:mobileEmail(phone),password:password}).then(function(res){
+            if(res.error){ toast('Account created','Ippo Mobile Login la login pannunga.'); return true; }
+            return refreshSession().then(function(){ return ensureProfile(name,phone); }).then(function(){ return refreshSession(); })
+              .then(function(){ toast('Account created','Welcome to Vijay Electronics'); render(); return true; });
+          });
+        }
+        if(out.status===409){ toast('Already registered','Mobile Login la password vechi login pannunga.'); return false; }
+        if(out.status===501){
+          return sb.auth.signUp({email:mobileEmail(phone),password:password,options:{data:{full_name:name,mobile:phone,login_type:'mobile_password'}}}).then(function(res){
+            if(res.error){ toast('Registration failed',res.error.message); return false; }
+            if(res.data.session){
+              return refreshSession().then(function(){ return ensureProfile(name,phone); }).then(function(){ toast('Account created','Welcome to Vijay Electronics'); render(); return true; });
+            }
+            toast('Account created — activation pending','Store confirmation apram login work aagum. WhatsApp verify message anuppunga.');
+            return true;
+          });
+        }
+        toast('Registration failed',(out.data&&out.data.error)||'Please try again'); return false;
+      }).catch(function(){ toast('Registration failed','Check connection and try again'); return false; });
+  }
   function doLogout(){
     sb.auth.signOut().then(function(){
       state.user = null; state.profile = null; state.isAdmin = false;
@@ -2732,34 +2771,36 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   function renderLoginTab(bg){
     bg.innerHTML = '<div class="modal">' +
       '<span class="modal-close" id="modalClose">✕</span>' +
-      '<div class="modal-tabs"><button class="active" data-mtab="phone">WhatsApp Verify</button><button data-mtab="login">Email Login</button><button data-mtab="register">Register</button></div>' +
+      '<div class="modal-tabs"><button class="active" data-mtab="phone">Mobile Login</button><button data-mtab="register">Register</button><button data-mtab="login">Email Login</button></div>' +
       '<div id="modalBody"></div>' +
     '</div>';
     document.getElementById('modalClose').addEventListener('click', closeModal);
     function showPhone(){
       var mbody=document.getElementById('modalBody');
-      var pending=null;
-      try{ pending=JSON.parse(localStorage.getItem('ve-wa-verify')||'null'); }catch(e){}
-      mbody.innerHTML='<h3>Verify on WhatsApp — Free</h3><p>No SMS OTP. Enter your name and mobile, tap the button, and send the ready message to our confirmation WhatsApp <b>+91 70109 46746</b>. Our team will confirm your number on WhatsApp.</p>' +
-        '<div class="field"><label>Full Name</label><input type="text" id="pName" autocomplete="name" value="'+escapeHtml(pending&&pending.name||'')+'"></div>' +
-        '<div class="field"><label>Mobile Number (WhatsApp)</label><input type="tel" id="pMobile" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" autocomplete="tel" value="'+escapeHtml(pending&&pending.mobile||'')+'"></div>' +
-        '<button class="btn btn-wa btn-block" id="waVerifyBtn">💬 Verify on WhatsApp</button>' +
-        '<div id="waCodeBox" style="display:none;margin-top:14px;text-align:center"><p style="margin:0 0 6px">Your verification code</p><div id="waCode" style="font-size:28px;font-weight:800;letter-spacing:4px"></div><p style="color:var(--muted)">Code is included in the WhatsApp message. Store confirm pannuvaanga — this is not automatic login.</p></div>' +
-        (pending?'<p style="margin-top:12px;color:var(--muted)">Pending verification saved on this device: <b>'+escapeHtml(pending.code||'')+'</b> for '+escapeHtml(pending.mobile||'')+'</p>':'') +
+      mbody.innerHTML='<h3>Mobile Login</h3><p>Mobile number + password vechi login pannunga. Same device la auto login irukum.</p>' +
+        '<div class="field"><label>Mobile Number</label><input type="tel" id="pMobile" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" autocomplete="tel"></div>' +
+        '<div class="field"><label>Password</label><input type="password" id="pPassword" autocomplete="current-password"></div>' +
+        '<button class="btn btn-amber btn-block" id="mobileLoginBtn">Login</button>' +
+        '<p style="margin-top:12px"><a href="#" id="forgotLink">Forgot password?</a></p>' +
+        '<div id="forgotBox" style="display:none;margin-top:10px"><p style="color:var(--muted)">Mobile number enter panni, WhatsApp la store ku reset request anuppunga. Store confirm panna apram password reset help pannuvaanga. Email/Gmail link pannirundha Email Login la reset use pannikalam.</p>' +
+        '<button class="btn btn-wa btn-block" id="forgotWaBtn">💬 WhatsApp Password Reset Request</button></div>' +
         gmailBtnHtml();
       wireGmailBtn();
-      document.getElementById('waVerifyBtn').addEventListener('click', function(){
-        var name=document.getElementById('pName').value.trim();
+      document.getElementById('mobileLoginBtn').addEventListener('click', function(){
+        doMobileLogin(document.getElementById('pMobile').value, document.getElementById('pPassword').value);
+      });
+      document.getElementById('forgotLink').addEventListener('click', function(e){
+        e.preventDefault();
+        var b=document.getElementById('forgotBox'); b.style.display=b.style.display==='none'?'block':'none';
+      });
+      document.getElementById('forgotWaBtn').addEventListener('click', function(){
         var phone=normalizePhone(document.getElementById('pMobile').value);
-        if(!name){ toast('Enter your name',''); return; }
         if(!phone){ toast('Enter valid 10-digit mobile number',''); return; }
         var code=String(Math.floor(100000+Math.random()*900000));
-        var record={name:name,mobile:phone,code:code,status:'pending_store_confirmation',created_at:new Date().toISOString()};
-        try{ localStorage.setItem('ve-wa-verify',JSON.stringify(record)); }catch(e){}
-        document.getElementById('waCode').textContent=code;
-        document.getElementById('waCodeBox').style.display='block';
-        var msg='VIJAY VERIFY '+code+'\nName: '+name+'\nMobile: '+phone+'\nHello Vijay Electronics, please confirm my WhatsApp verification.';
+        try{ localStorage.setItem('ve-pw-reset',JSON.stringify({mobile:phone,code:code,created_at:new Date().toISOString()})); }catch(e){}
+        var msg='VIJAY PASSWORD RESET '+code+'\nMobile: '+phone+'\nHello Vijay Electronics, I forgot my account password. Please confirm and help me reset it.';
         window.open('https://wa.me/917010946746?text='+encodeURIComponent(msg),'_blank','noopener');
+        toast('Reset request ready','WhatsApp la message send pannunga. Store confirm pannuvaanga.');
       });
     }
     function showLogin(){
@@ -2767,19 +2808,47 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       mbody.innerHTML='<h3>Welcome back</h3><p>Login with email to view your orders and saved address.</p>' +
         '<div class="field"><label>Email</label><input type="email" id="mEmail"></div>' +
         '<div class="field"><label>Password</label><input type="password" id="mPassword"></div>' +
-        '<button class="btn btn-amber btn-block" id="mSubmit">Login</button>' + gmailBtnHtml();
+        '<button class="btn btn-amber btn-block" id="mSubmit">Login</button>' +
+        '<p style="margin-top:12px"><a href="#" id="emailForgotLink">Forgot password? Email reset link anuppu</a></p>' + gmailBtnHtml();
       wireGmailBtn();
       document.getElementById('mSubmit').addEventListener('click', function(){ doLogin(document.getElementById('mEmail').value.trim(), document.getElementById('mPassword').value); });
+      document.getElementById('emailForgotLink').addEventListener('click', function(e){
+        e.preventDefault();
+        var email=document.getElementById('mEmail').value.trim();
+        if(!email){ toast('Enter your email first',''); return; }
+        sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin}).then(function(res){
+          if(res.error) toast('Reset failed',res.error.message);
+          else toast('Reset link sent','Email check pannunga.');
+        });
+      });
     }
     function showRegister(){
       var mbody=document.getElementById('modalBody');
-      mbody.innerHTML='<h3>Create your account</h3><p>WhatsApp Verify is free and easy. Email registration needs email confirmation.</p>' +
-        '<div class="field"><label>Full Name</label><input type="text" id="rName"></div>' +
-        '<div class="field"><label>Mobile Number</label><input type="tel" id="rMobile"></div>' +
-        '<div class="field"><label>Email</label><input type="email" id="rEmail"></div>' +
-        '<div class="field"><label>Password</label><input type="password" id="rPassword"></div>' +
-        '<button class="btn btn-amber btn-block" id="mSubmit2">Create Account</button>';
-      document.getElementById('mSubmit2').addEventListener('click', function(){ doRegister(document.getElementById('rEmail').value.trim(), document.getElementById('rPassword').value, document.getElementById('rName').value.trim(), document.getElementById('rMobile').value.trim()); });
+      mbody.innerHTML='<h3>Create your account</h3><p>Name + mobile + password. Account create aanadhum WhatsApp verify message <b>+91 70109 46746</b> ku anuppunga. Next time mobile + password login, same device la auto login.</p>' +
+        '<div class="field"><label>Full Name</label><input type="text" id="rName" autocomplete="name"></div>' +
+        '<div class="field"><label>Mobile Number (WhatsApp)</label><input type="tel" id="rMobile" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" autocomplete="tel"></div>' +
+        '<div class="field"><label>Create Password (min 6)</label><input type="password" id="rPassword" autocomplete="new-password"></div>' +
+        '<button class="btn btn-amber btn-block" id="mSubmit2">Create Account</button>' +
+        '<div id="waVerifyAfter" style="display:none;margin-top:14px"><p>Account ready. Ippo WhatsApp verify pannunga:</p><button class="btn btn-wa btn-block" id="waVerifyBtn2">💬 Verify on WhatsApp</button></div>' +
+        '<p style="margin-top:14px;color:var(--muted)">Email vechi register panna Email Login tab use pannunga.</p>';
+      document.getElementById('mSubmit2').addEventListener('click', function(){
+        var name=document.getElementById('rName').value.trim();
+        var mobile=document.getElementById('rMobile').value.trim();
+        var btn=this; btn.disabled=true; btn.textContent='Creating account…';
+        doMobileRegister(name, mobile, document.getElementById('rPassword').value).then(function(ok){
+          btn.disabled=false; btn.textContent='Create Account';
+          if(ok){
+            document.getElementById('waVerifyAfter').style.display='block';
+            document.getElementById('waVerifyBtn2').onclick=function(){
+              var phone=normalizePhone(mobile);
+              var code=String(Math.floor(100000+Math.random()*900000));
+              try{ localStorage.setItem('ve-wa-verify',JSON.stringify({name:name,mobile:phone,code:code,status:'pending_store_confirmation',created_at:new Date().toISOString()})); }catch(e){}
+              var msg='VIJAY VERIFY '+code+'\nName: '+name+'\nMobile: '+phone+'\nHello Vijay Electronics, please confirm my WhatsApp verification.';
+              window.open('https://wa.me/917010946746?text='+encodeURIComponent(msg),'_blank','noopener');
+            };
+          }
+        });
+      });
     }
     bg.querySelectorAll('[data-mtab]').forEach(function(t){
       t.addEventListener('click', function(){
@@ -2797,7 +2866,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     bg.innerHTML = '<div class="modal">' +
       '<span class="modal-close" id="modalClose">✕</span>' +
       '<h3>'+escapeHtml(state.profile ? state.profile.full_name : 'My Account')+'</h3>' +
-      '<p>'+escapeHtml(state.user.email || state.user.phone || '')+(state.profile && state.profile.customer_id ? ' &middot; '+state.profile.customer_id : '')+'</p>' +
+      '<p>'+escapeHtml((state.profile&&state.profile.mobile)||((state.user.email&&state.user.email.indexOf('@customers.vijayshopping.com')===-1)?state.user.email:'') || state.user.phone || '')+(state.profile && state.profile.customer_id ? ' &middot; '+state.profile.customer_id : '')+'</p>' +
       '<a class="btn btn-outline btn-block" href="#/orders" style="margin-bottom:10px">My Orders</a>' +
       '<button class="btn btn-navy btn-block" id="accLogout">Logout</button>' +
     '</div>';
