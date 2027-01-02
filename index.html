@@ -925,6 +925,24 @@ footer{background:linear-gradient(180deg,#17233b,#0b1220)}
 /* Logo background: dark gold/brown matching white-yellow letters, no black */
 .logo{background:linear-gradient(135deg,#5a3d05 0%,#8a6208 52%,#3d2c04 100%)!important;box-shadow:0 10px 24px -12px rgba(138,98,8,.8),inset 0 0 0 1px rgba(255,224,130,.75)!important}
 .logo-mark-wrap{background:linear-gradient(135deg,#fff7dd,#f5c542)}
+
+/* Special Offers spring left-right compress-expand */
+.offer-banner-card{overflow:hidden}
+.spring-offer-title{display:inline-block;transform-origin:center;will-change:transform;animation:offerSpringLR 6s ease-in-out infinite}
+@keyframes offerSpringLR{
+0%{transform:translateX(-26px) scaleX(.28);opacity:.9}
+14%{transform:translateX(-8px) scaleX(1.08);opacity:1}
+21%{transform:translateX(-3px) scaleX(.94)}
+28%{transform:translateX(0) scaleX(1)}
+42%{transform:translateX(26px) scaleX(1)}
+56%{transform:translateX(26px) scaleX(.28);opacity:.9}
+70%{transform:translateX(8px) scaleX(1.08);opacity:1}
+77%{transform:translateX(3px) scaleX(.94)}
+84%{transform:translateX(0) scaleX(1)}
+100%{transform:translateX(-26px) scaleX(.28);opacity:.9}
+}
+@media(max-width:600px){.spring-offer-title{font-size:20px}@keyframes offerSpringLR{0%{transform:translateX(-14px) scaleX(.3);opacity:.9}14%{transform:translateX(-4px) scaleX(1.06);opacity:1}21%{transform:translateX(-2px) scaleX(.95)}28%{transform:translateX(0) scaleX(1)}42%{transform:translateX(14px) scaleX(1)}56%{transform:translateX(14px) scaleX(.3);opacity:.9}70%{transform:translateX(4px) scaleX(1.06);opacity:1}77%{transform:translateX(2px) scaleX(.95)}84%{transform:translateX(0) scaleX(1)}100%{transform:translateX(-14px) scaleX(.3);opacity:.9}}}
+@media(prefers-reduced-motion:reduce){.spring-offer-title{animation:none;transform:none}}
 </style>
 </head>
 <body>
@@ -1556,7 +1574,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   function offerBannerBelowHtml(){
     var rows = IG_OFFERS.slice(0,6).map(igCard).join('');
     return '<section class="offer-banner-below"><div class="wrap">' +
-      '<div class="offer-banner-card"><div><h2>⚡ VIJAY ELECTRONICS SPECIAL OFFERS</h2>' +
+      '<div class="offer-banner-card"><div><h2 class="spring-offer-title">⚡ VIJAY ELECTRONICS SPECIAL OFFERS</h2>' +
       '<p>Click Your Offer &amp; Enjoy</p></div></div>' +
       (rows ? '<div class="offer-rows" style="margin-top:14px">'+rows+'</div>' : '') +
       '<div class="offer-more"><a class="btn btn-amber" href="#/offers">View Complete Offers List →</a></div>' +
