@@ -1,5 +1,5 @@
 {
-  "source": "Instagram @vijay_electronics_tpj",
+  "source": "Instagram @vijay_electronics_tpj + @vijayaudios_official",
   "source_url": "https://www.instagram.com/vijay_electronics_tpj/",
   "updated_at": "2027-01-02",
   "note": "Auto-refresh target: scheduled job extracts latest Instagram offers and rewrites this file only; site reads it at load, embedded fallback in index.html if fetch fails. price:null = price enquiry.",
@@ -14,7 +14,8 @@
         "10\" subwoofer + 5 speakers",
         "Bajaj EMI available",
         "Tamil Nadu delivery"
-      ]
+      ],
+      "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Home Theatre",
@@ -25,7 +26,8 @@
         "Heavy amplifier combo",
         "1-year warranty",
         "Bajaj EMI available"
-      ]
+      ],
+      "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Subwoofer",
@@ -36,7 +38,8 @@
         "1200W max / 600W RMS",
         "MDF L-ported box included",
         "Bajaj EMI available"
-      ]
+      ],
+      "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Subwoofer",
@@ -47,7 +50,8 @@
         "1500W max / 325W RMS",
         "1-year warranty",
         "Bajaj EMI available"
-      ]
+      ],
+      "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Home Theatre",
@@ -58,7 +62,8 @@
         "Complete theatre setup",
         "Toyotone speakers",
         "Bajaj EMI available"
-      ]
+      ],
+      "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Soundbar",
@@ -70,7 +75,8 @@
         "Bluetooth 5.3 · HDMI ARC",
         "1-year warranty",
         "Free Tamil Nadu delivery"
-      ]
+      ],
+      "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Portable Speaker",
@@ -83,7 +89,8 @@
         "PS-7 — ₹1,299",
         "PS-11 — ₹1,399",
         "PS-14 — ₹1,599"
-      ]
+      ],
+      "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "TV Combo",
@@ -95,7 +102,8 @@
         "Combo offers starting at this price",
         "Bajaj EMI available",
         "Tamil Nadu delivery"
-      ]
+      ],
+      "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Kitchen Combo",
@@ -108,7 +116,8 @@
         "Induction · cooker · mixie",
         "Kadai · tawa · pan",
         "Tamil Nadu delivery"
-      ]
+      ],
+      "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Car Audio",
@@ -118,7 +127,8 @@
       "items": [
         "Underseat fitment",
         "Ask for installation details"
-      ]
+      ],
+      "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Bass Tube",
@@ -128,7 +138,8 @@
       "items": [
         "70–160W RMS, built-in amplifier",
         "24-month warranty"
-      ]
+      ],
+      "source": "@vijay_electronics_tpj"
     },
     {
       "tag": "Speakers",
@@ -138,7 +149,9 @@
       "items": [
         "GS-205S — 500W",
         "GS-250A — 600W"
-      ]
+      ],
+      "source": "@vijayaudios_official + @vijay_electronics_tpj"
     }
-  ]
+  ],
+  "source_url_2": "https://www.instagram.com/vijayaudios_official/"
 }
