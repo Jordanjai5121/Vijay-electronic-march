@@ -1279,8 +1279,8 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
           // First login after email confirmation — the signup-time insert couldn't
           // run without a session, so create the profile now instead.
           return sb.from('profiles').insert({
-            id: state.user.id, email: state.user.email,
-            full_name: meta.full_name || null, mobile: meta.mobile || null
+            id: state.user.id, email: state.user.email || null,
+            full_name: meta.full_name || 'Customer', mobile: meta.mobile || state.user.phone || null
           }).select().single().then(function(created){
             state.profile = created.data || null;
           });
@@ -1973,7 +1973,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       '</div>';
     }
     if(!state.isAdmin){
-      return '<div class="wrap"><div class="empty"><h3>Not an admin account</h3><p>'+escapeHtml(state.user.email)+' is logged in but isn\'t registered as a shop admin.</p></div></div>';
+      return '<div class="wrap"><div class="empty"><h3>Not an admin account</h3><p>'+escapeHtml(state.user.email || state.user.phone || '')+' is logged in but isn\'t registered as a shop admin.</p></div></div>';
     }
     var tabs = ['products','categories','orders'];
     var tabBar = tabs.map(function(t){
@@ -1998,7 +1998,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     }
  
     return '' +
-    '<div class="pagehead"><div class="wrap"><h1>Admin Dashboard</h1><p style="color:var(--muted);font-size:13.5px;margin-top:4px">Logged in as '+escapeHtml(state.user.email)+' &middot; <a href="#" id="adminLogoutBtn" style="color:var(--amber-dark);font-weight:700">Logout</a></p></div></div>' +
+    '<div class="pagehead"><div class="wrap"><h1>Admin Dashboard</h1><p style="color:var(--muted);font-size:13.5px;margin-top:4px">Logged in as '+escapeHtml(state.user.email || state.user.phone || '')+' &middot; <a href="#" id="adminLogoutBtn" style="color:var(--amber-dark);font-weight:700">Logout</a></p></div></div>' +
     '<div class="wrap pad">' +
       '<div class="pdp-tabs">'+tabBar+'</div>' +
       '<div id="adminBody">'+body+'</div>' +
@@ -2662,6 +2662,18 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   /* ============================================================
      AUTH (real Supabase)
      ============================================================ */
+  function normalizePhone(v){
+    var d=String(v||'').replace(/\D/g,'');
+    if(d.length===10) return '+91'+d;
+    if(d.length===12 && d.indexOf('91')===0) return '+'+d;
+    if(String(v||'').trim().indexOf('+')===0 && d.length>=11) return '+'+d;
+    return null;
+  }
+  function ensureProfile(fullName, mobile){
+    if(!state.user) return Promise.resolve();
+    var row={id:state.user.id, full_name:fullName|| (state.user.user_metadata&&state.user.user_metadata.full_name) || 'Customer', email:state.user.email||null, mobile:mobile||state.user.phone||null};
+    return sb.from('profiles').upsert(row,{onConflict:'id'}).then(function(r){ if(r.error) console.error(r.error); });
+  }
   function doLogin(email, password){
     return sb.auth.signInWithPassword({email:email, password:password}).then(function(res){
       if(res.error){ toast('Login failed', res.error.message); return; }
@@ -2671,20 +2683,28 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   function doRegister(email, password, fullName, mobile){
     return sb.auth.signUp({
       email: email, password: password,
-      options: { data: { full_name: fullName, mobile: mobile } } // saved on the auth user immediately, even before email confirmation
+      options: { data: { full_name: fullName, mobile: mobile }, emailRedirectTo: window.location.origin }
     }).then(function(res){
       if(res.error){ toast('Registration failed', res.error.message); return; }
-      var user = res.data.user;
-      if(!user){ toast('Check your email to confirm your account, then log in.',''); closeModal(); return; }
-      return sb.from('profiles').insert({id:user.id, full_name:fullName, email:email, mobile:mobile}).then(function(pres){
-        if(pres.error){ console.error(pres.error); }
-        if(res.data.session){
-          return refreshSession().then(function(){ toast('Account created','Welcome to Vijay Electronics'); closeModal(); render(); });
-        } else {
-          toast('Check your email to confirm your account, then log in.','');
-          closeModal();
-        }
-      });
+      if(res.data.session){
+        return refreshSession().then(function(){ return ensureProfile(fullName,mobile); }).then(function(){ return refreshSession(); }).then(function(){ toast('Account created','Welcome to Vijay Electronics'); closeModal(); render(); });
+      }
+      toast('Account created — check your email','Confirm the email link, then login. Or use Phone OTP login.');
+      closeModal();
+    });
+  }
+  function sendPhoneOtp(phoneRaw, fullName){
+    var phone=normalizePhone(phoneRaw);
+    if(!phone){ toast('Enter valid 10-digit mobile number',''); return Promise.resolve(false); }
+    return sb.auth.signInWithOtp({phone:phone, options:{data:{full_name:fullName||'', mobile:phone}}}).then(function(res){
+      if(res.error){ toast('OTP send failed', res.error.message); return false; }
+      toast('OTP sent','Enter the OTP received on '+phone); return phone;
+    });
+  }
+  function verifyPhoneOtp(phone, token, fullName){
+    return sb.auth.verifyOtp({phone:phone, token:String(token||'').trim(), type:'sms'}).then(function(res){
+      if(res.error){ toast('OTP verification failed', res.error.message); return; }
+      return refreshSession().then(function(){ return ensureProfile(fullName, phone); }).then(function(){ return refreshSession(); }).then(function(){ toast('Welcome','Logged in with mobile OTP'); closeModal(); render(); });
     });
   }
   function doLogout(){
@@ -2699,50 +2719,63 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     var bg = document.getElementById('modalBg');
     bg.classList.add('open');
     renderLoginTab(bg);
-    document.getElementById('modalClose').addEventListener('click', closeModal);
     bg.addEventListener('click', function(e){ if(e.target===bg) closeModal(); });
   }
   function renderLoginTab(bg){
     bg.innerHTML = '<div class="modal">' +
       '<span class="modal-close" id="modalClose">✕</span>' +
-      '<div class="modal-tabs"><button class="active" data-mtab="login">Login</button><button data-mtab="register">Register</button></div>' +
-      '<div id="modalBody">' +
-        '<h3>Welcome back</h3><p>Login to view your orders and saved address.</p>' +
-        '<div class="field"><label>Email</label><input type="email" id="mEmail"></div>' +
-        '<div class="field"><label>Password</label><input type="password" id="mPassword"></div>' +
-        '<button class="btn btn-amber btn-block" id="mSubmit">Login</button>' +
-      '</div>' +
+      '<div class="modal-tabs"><button class="active" data-mtab="phone">Mobile OTP</button><button data-mtab="login">Email Login</button><button data-mtab="register">Register</button></div>' +
+      '<div id="modalBody"></div>' +
     '</div>';
     document.getElementById('modalClose').addEventListener('click', closeModal);
+    function showPhone(){
+      var mbody=document.getElementById('modalBody');
+      mbody.innerHTML='<h3>Login / Register with Mobile OTP</h3><p>Enter your mobile number. We will send an OTP by SMS.</p>' +
+        '<div class="field"><label>Full Name (new customers)</label><input type="text" id="pName" autocomplete="name"></div>' +
+        '<div class="field"><label>Mobile Number</label><input type="tel" id="pMobile" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" autocomplete="tel"></div>' +
+        '<button class="btn btn-amber btn-block" id="sendOtpBtn">Send OTP</button>' +
+        '<div id="otpBox" style="display:none;margin-top:14px"><div class="field"><label>Enter OTP</label><input type="text" id="pOtp" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="OTP"></div>' +
+        '<button class="btn btn-navy btn-block" id="verifyOtpBtn">Verify OTP &amp; Login</button></div>';
+      var sentPhone=null;
+      document.getElementById('sendOtpBtn').addEventListener('click', function(){
+        var btn=this; btn.disabled=true; btn.textContent='Sending OTP…';
+        sendPhoneOtp(document.getElementById('pMobile').value, document.getElementById('pName').value.trim()).then(function(phone){
+          btn.disabled=false; btn.textContent='Resend OTP';
+          if(phone){ sentPhone=phone; document.getElementById('otpBox').style.display='block'; document.getElementById('pOtp').focus(); }
+        });
+      });
+      document.getElementById('verifyOtpBtn').addEventListener('click', function(){
+        if(!sentPhone){ toast('Send OTP first',''); return; }
+        verifyPhoneOtp(sentPhone, document.getElementById('pOtp').value, document.getElementById('pName').value.trim());
+      });
+    }
+    function showLogin(){
+      var mbody=document.getElementById('modalBody');
+      mbody.innerHTML='<h3>Welcome back</h3><p>Login with email to view your orders and saved address.</p>' +
+        '<div class="field"><label>Email</label><input type="email" id="mEmail"></div>' +
+        '<div class="field"><label>Password</label><input type="password" id="mPassword"></div>' +
+        '<button class="btn btn-amber btn-block" id="mSubmit">Login</button>';
+      document.getElementById('mSubmit').addEventListener('click', function(){ doLogin(document.getElementById('mEmail').value.trim(), document.getElementById('mPassword').value); });
+    }
+    function showRegister(){
+      var mbody=document.getElementById('modalBody');
+      mbody.innerHTML='<h3>Create your account</h3><p>Mobile OTP is easiest. Email registration needs email confirmation.</p>' +
+        '<div class="field"><label>Full Name</label><input type="text" id="rName"></div>' +
+        '<div class="field"><label>Mobile Number</label><input type="tel" id="rMobile"></div>' +
+        '<div class="field"><label>Email</label><input type="email" id="rEmail"></div>' +
+        '<div class="field"><label>Password</label><input type="password" id="rPassword"></div>' +
+        '<button class="btn btn-amber btn-block" id="mSubmit2">Create Account</button>';
+      document.getElementById('mSubmit2').addEventListener('click', function(){ doRegister(document.getElementById('rEmail').value.trim(), document.getElementById('rPassword').value, document.getElementById('rName').value.trim(), document.getElementById('rMobile').value.trim()); });
+    }
     bg.querySelectorAll('[data-mtab]').forEach(function(t){
       t.addEventListener('click', function(){
         bg.querySelectorAll('[data-mtab]').forEach(function(x){x.classList.remove('active');});
         t.classList.add('active');
-        var mbody = document.getElementById('modalBody');
-        if(t.getAttribute('data-mtab')==='register'){
-          mbody.innerHTML = '<h3>Create your account</h3><p>Get a Vijay Electronics customer ID for faster checkout.</p>' +
-            '<div class="field"><label>Full Name</label><input type="text" id="rName"></div>' +
-            '<div class="field"><label>Mobile Number</label><input type="tel" id="rMobile"></div>' +
-            '<div class="field"><label>Email</label><input type="email" id="rEmail"></div>' +
-            '<div class="field"><label>Password</label><input type="password" id="rPassword"></div>' +
-            '<button class="btn btn-amber btn-block" id="mSubmit2">Create Account</button>';
-          document.getElementById('mSubmit2').addEventListener('click', function(){
-            doRegister(document.getElementById('rEmail').value.trim(), document.getElementById('rPassword').value, document.getElementById('rName').value.trim(), document.getElementById('rMobile').value.trim());
-          });
-        } else {
-          mbody.innerHTML = '<h3>Welcome back</h3><p>Login to view your orders and saved address.</p>' +
-            '<div class="field"><label>Email</label><input type="email" id="mEmail"></div>' +
-            '<div class="field"><label>Password</label><input type="password" id="mPassword"></div>' +
-            '<button class="btn btn-amber btn-block" id="mSubmit">Login</button>';
-          document.getElementById('mSubmit').addEventListener('click', function(){
-            doLogin(document.getElementById('mEmail').value.trim(), document.getElementById('mPassword').value);
-          });
-        }
+        var tab=t.getAttribute('data-mtab');
+        if(tab==='register') showRegister(); else if(tab==='login') showLogin(); else showPhone();
       });
     });
-    document.getElementById('mSubmit').addEventListener('click', function(){
-      doLogin(document.getElementById('mEmail').value.trim(), document.getElementById('mPassword').value);
-    });
+    showPhone();
   }
   function openAccountModal(){
     var bg = document.getElementById('modalBg');
@@ -2750,7 +2783,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     bg.innerHTML = '<div class="modal">' +
       '<span class="modal-close" id="modalClose">✕</span>' +
       '<h3>'+escapeHtml(state.profile ? state.profile.full_name : 'My Account')+'</h3>' +
-      '<p>'+escapeHtml(state.user.email)+(state.profile && state.profile.customer_id ? ' &middot; '+state.profile.customer_id : '')+'</p>' +
+      '<p>'+escapeHtml(state.user.email || state.user.phone || '')+(state.profile && state.profile.customer_id ? ' &middot; '+state.profile.customer_id : '')+'</p>' +
       '<a class="btn btn-outline btn-block" href="#/orders" style="margin-bottom:10px">My Orders</a>' +
       '<button class="btn btn-navy btn-block" id="accLogout">Logout</button>' +
     '</div>';
