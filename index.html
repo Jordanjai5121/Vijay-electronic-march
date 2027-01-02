@@ -2680,6 +2680,28 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       return refreshSession().then(function(){ toast('Welcome back', state.profile ? state.profile.full_name : ''); closeModal(); render(); });
     });
   }
+  function doGmailLogin(){
+    fetch(SUPABASE_URL+'/auth/v1/settings',{headers:{'apikey':SUPABASE_ANON_KEY}})
+      .then(function(r){ return r.json(); })
+      .then(function(cfg){
+        if(!cfg || !cfg.external || !cfg.external.google){
+          toast('Gmail login setup pending','WhatsApp confirmation late na, email login use pannunga. Gmail login will be enabled soon.');
+          return;
+        }
+        return sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:window.location.origin}});
+      })
+      .then(function(res){ if(res && res.error) toast('Gmail login failed', res.error.message); })
+      .catch(function(){ toast('Gmail login setup pending','WhatsApp confirmation late na, email login use pannunga.'); });
+  }
+  function gmailBtnHtml(){
+    return '<div style="margin-top:14px;border-top:1px solid var(--line,#eee);padding-top:14px">' +
+      '<p style="color:var(--muted);margin:0 0 8px">WhatsApp confirmation late aana, Gmail account use pannikalam.</p>' +
+      '<button class="btn btn-outline btn-block" id="gmailLoginBtn">Continue with Gmail</button></div>';
+  }
+  function wireGmailBtn(){
+    var b=document.getElementById('gmailLoginBtn');
+    if(b) b.addEventListener('click', doGmailLogin);
+  }
   function doRegister(email, password, fullName, mobile){
     return sb.auth.signUp({
       email: email, password: password,
@@ -2718,12 +2740,14 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       var mbody=document.getElementById('modalBody');
       var pending=null;
       try{ pending=JSON.parse(localStorage.getItem('ve-wa-verify')||'null'); }catch(e){}
-      mbody.innerHTML='<h3>Verify on WhatsApp — Free</h3><p>No SMS OTP. Enter your name and mobile, tap the button, and send the ready message from your WhatsApp. Our store team will confirm your number on WhatsApp.</p>' +
+      mbody.innerHTML='<h3>Verify on WhatsApp — Free</h3><p>No SMS OTP. Enter your name and mobile, tap the button, and send the ready message to our confirmation WhatsApp <b>+91 70109 46746</b>. Our team will confirm your number on WhatsApp.</p>' +
         '<div class="field"><label>Full Name</label><input type="text" id="pName" autocomplete="name" value="'+escapeHtml(pending&&pending.name||'')+'"></div>' +
         '<div class="field"><label>Mobile Number (WhatsApp)</label><input type="tel" id="pMobile" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" autocomplete="tel" value="'+escapeHtml(pending&&pending.mobile||'')+'"></div>' +
         '<button class="btn btn-wa btn-block" id="waVerifyBtn">💬 Verify on WhatsApp</button>' +
         '<div id="waCodeBox" style="display:none;margin-top:14px;text-align:center"><p style="margin:0 0 6px">Your verification code</p><div id="waCode" style="font-size:28px;font-weight:800;letter-spacing:4px"></div><p style="color:var(--muted)">Code is included in the WhatsApp message. Store confirm pannuvaanga — this is not automatic login.</p></div>' +
-        (pending?'<p style="margin-top:12px;color:var(--muted)">Pending verification saved on this device: <b>'+escapeHtml(pending.code||'')+'</b> for '+escapeHtml(pending.mobile||'')+'</p>':'');
+        (pending?'<p style="margin-top:12px;color:var(--muted)">Pending verification saved on this device: <b>'+escapeHtml(pending.code||'')+'</b> for '+escapeHtml(pending.mobile||'')+'</p>':'') +
+        gmailBtnHtml();
+      wireGmailBtn();
       document.getElementById('waVerifyBtn').addEventListener('click', function(){
         var name=document.getElementById('pName').value.trim();
         var phone=normalizePhone(document.getElementById('pMobile').value);
@@ -2735,7 +2759,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
         document.getElementById('waCode').textContent=code;
         document.getElementById('waCodeBox').style.display='block';
         var msg='VIJAY VERIFY '+code+'\nName: '+name+'\nMobile: '+phone+'\nHello Vijay Electronics, please confirm my WhatsApp verification.';
-        openStoreModal(msg);
+        window.open('https://wa.me/917010946746?text='+encodeURIComponent(msg),'_blank','noopener');
       });
     }
     function showLogin(){
@@ -2743,7 +2767,8 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       mbody.innerHTML='<h3>Welcome back</h3><p>Login with email to view your orders and saved address.</p>' +
         '<div class="field"><label>Email</label><input type="email" id="mEmail"></div>' +
         '<div class="field"><label>Password</label><input type="password" id="mPassword"></div>' +
-        '<button class="btn btn-amber btn-block" id="mSubmit">Login</button>';
+        '<button class="btn btn-amber btn-block" id="mSubmit">Login</button>' + gmailBtnHtml();
+      wireGmailBtn();
       document.getElementById('mSubmit').addEventListener('click', function(){ doLogin(document.getElementById('mEmail').value.trim(), document.getElementById('mPassword').value); });
     }
     function showRegister(){
