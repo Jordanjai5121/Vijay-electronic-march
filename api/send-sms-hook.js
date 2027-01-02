@@ -47,7 +47,8 @@ module.exports = async (req, res) => {
   try { payload = JSON.parse(rawBody); } catch {
     return res.status(400).json({ error: { http_code: 400, message: 'Invalid payload' } });
   }
-  const phone = String((payload.user && payload.user.phone) || (payload.sms && payload.sms.phone) || '').replace(/\D/g, '');
+  let phone = String((payload.user && payload.user.phone) || (payload.sms && payload.sms.phone) || '').replace(/\D/g, '');
+  if (phone.length === 10) phone = '91' + phone; // Brevo wants country code, no +
   const otp = String((payload.sms && payload.sms.otp) || '');
   if (!phone || !otp) return res.status(400).json({ error: { http_code: 400, message: 'Missing phone or otp' } });
   if (!process.env.BREVO_API_KEY) {
@@ -56,7 +57,7 @@ module.exports = async (req, res) => {
   const sender = (process.env.BREVO_SMS_SENDER || 'VijayElec').slice(0, 11);
   const content = `${otp} is your Vijay Electronics login OTP. Valid for 5 minutes. Do not share it.`;
   try {
-    const r = await fetch('https://api.brevo.com/v3/transactionalSMS/sms', {
+    const r = await fetch('https://api.brevo.com/v3/transactionalSMS/send', {
       method: 'POST',
       headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ sender, recipient: phone, content, type: 'transactional' })
@@ -64,7 +65,9 @@ module.exports = async (req, res) => {
     if (!r.ok) {
       const t = await r.text();
       console.error('Brevo SMS failed', r.status, t.slice(0, 300));
-      return res.status(200).json({ error: { http_code: 502, message: 'SMS could not be sent. Please try again.' } });
+      let detail = '';
+      try { const j = JSON.parse(t); detail = String(j.message || j.code || '').slice(0, 160); } catch {}
+      return res.status(200).json({ error: { http_code: 502, message: 'SMS could not be sent' + (detail ? ': ' + detail : '. Please try again.') } });
     }
     return res.status(200).json({});
   } catch (e) {
