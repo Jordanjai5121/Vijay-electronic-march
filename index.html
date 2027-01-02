@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Vijay Electronics — Sound, Screens & Home Essentials | Trichy · Madurai · Othakadai</title>
 <meta name="description" content="Vijay Electronics wholesale prices: TVs, speakers, amplifiers, fans, kitchen and home appliances. Order on WhatsApp from Trichy, Madurai or Othakadai store.">
  
@@ -1016,6 +1016,69 @@ button.info-card{font:inherit;text-align:left;cursor:pointer;width:100%}
  .store-acc-btn .chev{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.info-modal{animation:none!important}}
+
+/* ===== Mobile fit fix 2027-01-02: no horizontal scroll, page fits screen ===== */
+html,body{overflow-x:clip;max-width:100%}
+body{width:100%}
+img,video,iframe{max-width:100%}
+.wrap{width:100%}
+.prod-grid>* ,.poster-grid>* ,.cat-grid>* ,.deal-row>* ,.ig-grid>* ,.info-grid>* ,.store-accordion>* ,.foot-grid>*{min-width:0}
+input,select,textarea{max-width:100%}
+.toast{max-width:calc(100vw - 24px);text-align:center}
+@media(max-width:600px){
+ .wrap{padding-left:14px;padding-right:14px}
+ .headerbar{gap:10px;padding:8px 0}
+ .logo{gap:6px;flex:0 1 auto;min-width:0}
+ .logo-mark-wrap{width:36px;height:36px}
+ .logo-mark-wrap .logo-img{height:36px}
+ .logo-word-main{font-size:17px;letter-spacing:.04em}
+ .logo-word-sub{font-size:7.5px;letter-spacing:.27em}
+ .headicons{gap:7px;margin-left:auto}
+ .iconbtn{width:36px;height:36px}
+ .ig-head{width:34px;height:34px}
+ .searchbox{order:3;flex:1 1 100%;max-width:none}
+ .searchbox input{font-size:16px;height:44px}
+ input,select,textarea{font-size:16px!important}
+ .cat-strip .wrap{padding-left:14px;padding-right:14px}
+ .prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .prod-card{min-width:0;overflow:hidden}
+ .prod-body{padding:9px}
+ .prod-name{font-size:13px}
+ .prod-actions .btn{font-size:11px;padding:8px 2px;white-space:normal;text-align:center;line-height:1.2}
+ .poster-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .poster-body{padding:11px}
+ .poster-body h3{font-size:16px;overflow-wrap:break-word}
+ .offer-row{gap:8px}
+ .offer-row .or-title{font-size:12.5px}
+ .offer-row .or-price{font-size:12.5px}
+ .offer-row .or-wa{padding:8px 7px;font-size:11.5px;white-space:nowrap}
+ .brands-row{gap:7px}
+ .brands-row .brand-btn,.brands-row span{flex:1 1 29%;text-align:center;padding:10px 4px;font-size:12px;overflow-wrap:break-word}
+ .info-grid{grid-template-columns:1fr!important}
+ .why-grid{grid-template-columns:minmax(0,1fr)}
+ .store-accordion{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .store-acc-btn{padding:10px 2px}
+ .store-acc-btn h3{font-size:11.5px;white-space:normal;text-align:center;line-height:1.25}
+ .cart-item{flex-wrap:wrap;gap:10px}
+ .cart-price{margin-left:auto}
+ .cart-layout,.checkout-layout,.pdp,.listing{grid-template-columns:minmax(0,1fr)}
+ .modal-bg{padding:12px}
+ .modal{padding:20px 16px;max-height:92dvh;overflow-y:auto}
+ .modal-tabs button{font-size:12.5px;padding:9px 2px}
+ .foot-grid{grid-template-columns:1fr 1fr;gap:20px 14px}
+ .foot-bottom{flex-direction:column;gap:6px;text-align:center}
+ .sec-head h2{overflow-wrap:break-word}
+ .listing-tools,.subcat-bar{flex-wrap:wrap}
+ .group-search{min-width:0;flex:1 1 100%}
+ .drawer-line{gap:8px;font-size:13px}
+}
+@media(max-width:380px){
+ .logo-word-main{font-size:15px}
+ .logo-mark-wrap{width:32px;height:32px}
+ .logo-mark-wrap .logo-img{height:32px}
+ .iconbtn{width:33px;height:33px}
+ .offer-row img{width:40px;height:40px;flex-basis:40px}
+}
 </style>
 </head>
 <body>
@@ -1176,7 +1239,10 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   }
 
   var state = {
-    cart: {},
+    cart: loadStoredCart('guest'),
+    cartOwner: 'guest',
+    cartCloudMergedFor: null,
+    cartCloudOk: null,
     route: {name:'loading'},
     lastOrder: null,
     user: null,       // supabase auth user, or null
@@ -1301,6 +1367,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     return sb.auth.getSession().then(function(res){
       var session = res.data && res.data.session;
       state.user = session ? session.user : null;
+      syncCartOwner(state.user);
       if(!state.user){ state.profile = null; state.isAdmin = false; return; }
       return sb.from('profiles').select('*').eq('id', state.user.id).maybeSingle().then(function(pRes){
         var meta = state.user.user_metadata || {};
@@ -1328,6 +1395,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
           });
         }
       }).then(function(){
+        mergeCloudCart();
         return sb.from('admin_users').select('id').eq('id', state.user.id).maybeSingle().then(function(r){
           state.isAdmin = !!(r.data);
         });
@@ -1399,15 +1467,88 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     var total = Math.max(subtotal + delivery - couponDiscount, 0);
     return {subtotal:subtotal, discount:discount, delivery:delivery, couponDiscount:couponDiscount, total:total, lines:lines};
   }
+  function cartStorageKey(owner){ return 've-cart-' + owner; }
+  function loadStoredCart(owner){
+    try{
+      var raw = localStorage.getItem(cartStorageKey(owner));
+      var data = raw ? JSON.parse(raw) : {};
+      var clean = {};
+      if(data && typeof data === 'object'){
+        Object.keys(data).forEach(function(k){
+          var q = parseInt(data[k],10);
+          if(q > 0) clean[k] = Math.min(q, 99);
+        });
+      }
+      return clean;
+    }catch(e){ return {}; }
+  }
+  var cartCloudTimer = null;
+  function persistCart(){
+    try{ localStorage.setItem(cartStorageKey(state.cartOwner), JSON.stringify(state.cart)); }catch(e){}
+    // Best-effort cloud sync to profiles.cart (needs supabase/cart_persistence.sql).
+    // Local per-user storage above is the primary restore path on this device.
+    if(state.user && state.cartOwner === state.user.id && state.cartCloudOk !== false){
+      clearTimeout(cartCloudTimer);
+      var uid = state.user.id, snapshot = JSON.parse(JSON.stringify(state.cart));
+      cartCloudTimer = setTimeout(function(){
+        sb.from('profiles').update({cart:snapshot}).eq('id', uid).then(function(r){
+          state.cartCloudOk = !r.error;
+        }).catch(function(){ state.cartCloudOk = false; });
+      }, 600);
+    }
+  }
+  function mergeCarts(base, extra, mode){
+    var out = {};
+    [base||{}, extra||{}].forEach(function(src, idx){
+      Object.keys(src).forEach(function(k){
+        var q = parseInt(src[k],10) || 0;
+        if(q <= 0) return;
+        if(idx === 0) out[k] = q;
+        else out[k] = mode === 'max' ? Math.max(out[k]||0, q) : Math.min((out[k]||0) + q, 99);
+      });
+    });
+    return out;
+  }
+  // Switch cart when login/logout changes who is using the device.
+  // Guest items merge into the account cart on login; logout restores guest cart.
+  function syncCartOwner(user){
+    var owner = user ? user.id : 'guest';
+    if(state.cartOwner === owner) return;
+    persistCart(); // save outgoing owner's cart first
+    if(user && state.cartOwner === 'guest'){
+      state.cart = mergeCarts(loadStoredCart(owner), state.cart, 'sum');
+      try{ localStorage.removeItem(cartStorageKey('guest')); }catch(e){}
+    } else {
+      state.cart = loadStoredCart(owner);
+    }
+    state.cartOwner = owner;
+    if(!user) state.cartCloudMergedFor = null;
+    persistCart();
+    updateCartBadge();
+  }
+  function mergeCloudCart(){
+    if(!state.user || !state.profile || state.cartCloudMergedFor === state.user.id) return;
+    if(!('cart' in state.profile)) return; // column not added yet; local restore already done
+    state.cartCloudOk = true;
+    state.cartCloudMergedFor = state.user.id;
+    var cloud = state.profile.cart;
+    if(cloud && typeof cloud === 'object' && Object.keys(cloud).length){
+      state.cart = mergeCarts(state.cart, cloud, 'max');
+      persistCart();
+      updateCartBadge();
+    }
+  }
   function addToCart(id, qty){
     qty = qty || 1;
     state.cart[id] = (state.cart[id]||0) + qty;
+    persistCart();
     updateCartBadge();
     var p = PRODUCTS.find(function(x){return String(x.id)===String(id);});
     toast('Added to cart', p ? p.name : '');
   }
   function setQty(id, qty){
     if(qty<=0){ delete state.cart[id]; } else { state.cart[id]=qty; }
+    persistCart();
     updateCartBadge();
     render();
   }
@@ -2872,10 +3013,13 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       }).catch(function(){ toast('Registration failed','Check connection and try again'); return false; });
   }
   function doLogout(){
+    persistCart();
     sb.auth.signOut().then(function(){
       state.user = null; state.profile = null; state.isAdmin = false;
-      toast('Logged out','');
+      syncCartOwner(null);
+      toast('Logged out','Cart saved to your account');
       nav('#/');
+      render();
     });
   }
  
@@ -3046,6 +3190,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       state.lastOrder = {id: order.order_number, name: order.customer_name, total: order.total, pay: order.payment_method, store: storeId};
       state.cart = {};
       state.appliedCoupon = null;
+      persistCart();
       updateCartBadge();
       nav('#/success');
     });
