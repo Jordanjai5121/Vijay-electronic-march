@@ -899,6 +899,27 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     return waLink('Hello Vijay Electronics '+cs.name+', I saw this on your Instagram (@vijay_electronics_tpj) and I want '+(o.price?'to order':'the price')+':\n\n'+o.title+'\n'+(o.price?('Price: '+igPriceText(o)):'Please share the price')+'\n\nPlease confirm availability and delivery/pickup details.', cs);
   }
  
+  /* Instagram offers auto-refresh: site reads offers-instagram.json at load.
+     A scheduled extraction job can rewrite that one file (no code change);
+     embedded IG_OFFERS above is the offline/failure fallback. */
+  function loadIgOffers(){
+    if(!window.fetch) return Promise.resolve();
+    return fetch('offers-instagram.json', {cache:'no-cache'}).then(function(r){
+      if(!r.ok) throw new Error('offers '+r.status);
+      return r.json();
+    }).then(function(d){
+      var list = Array.isArray(d) ? d : (d && d.offers);
+      if(Array.isArray(list) && list.length){
+        IG_OFFERS = list.filter(function(o){return o && o.title;}).map(function(o){
+          return {tag:o.tag||'Instagram Offer', title:String(o.title),
+            price:(o.price===null||o.price===undefined)?null:Number(o.price),
+            onwards:!!o.onwards, img:o.img||'audio',
+            items:Array.isArray(o.items)?o.items.map(String):[]};
+        });
+      }
+    }).catch(function(){ /* keep embedded fallback */ });
+  }
+
   var state = {
     cart: {},
     route: {name:'loading'},
@@ -1402,16 +1423,6 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
         '<div class="poster-ctas"><span class="pill">🛒 Shop Now</span><a class="pill ghost" href="'+enquiryWaLink(g.name)+'" target="_blank" rel="noopener" data-stop="1">💬 Enquire</a></div></div></article>';
     }).join('');
 
-    var offerCards = OFFERS.slice(0,3).map(function(o){
-      return '<div class="offer-card reveal">' +
-        photoSlot(storageUrl('offers', o.id+'.jpg'), ICONS.box, 'offer-photo', offerImage(o)) +
-        '<span class="offer-tag">'+o.tag+'</span>' +
-        '<h3>'+o.title+'</h3>' +
-        '<div class="price">'+o.price+'</div>' +
-        '<ul class="offer-list">'+o.items.map(function(it){return '<li>✓ '+escapeHtml(it)+'</li>';}).join('')+'</ul>' +
-        '<div class="offer-actions"><button class="btn btn-ghost" data-nav="#/offers">View Offer</button><a class="btn btn-wa" href="'+offerWaLink(o)+'" target="_blank" rel="noopener">💬 WhatsApp Order</a></div>' +
-      '</div>';
-    }).join('');
 
     var cs = currentStore();
     var stripItems = IG_OFFERS.filter(function(o){return o.price;}).map(function(o){return '🔥 '+o.title+' — '+igPriceText(o);})
@@ -1436,11 +1447,6 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       '<div class="sec-head"><div><h2>Choose Your Store Location</h2><p>Orders and enquiries go only to your selected store WhatsApp.</p></div></div>' +
       '<div class="location-grid">'+locationCards+'</div>' +
     '</div></section>' +
-    (offerCards ?
-    '<section class="pad reveal" style="padding-top:0"><div class="wrap">' +
-      '<div class="sec-head"><div><h2>Today\'s Offers</h2><p>Combo deals, while stocks last</p></div><a class="sec-link" href="#/offers">See all offers →</a></div>' +
-      '<div class="offer-grid">'+offerCards+'</div>' +
-    '</div></section>' : '') +
     renderInstagramSection(8) +
     '<section class="pad reveal" style="padding-top:0"><div class="wrap">' +
       '<div class="sec-head"><div><span style="color:#ffcf9a;font-weight:850;letter-spacing:.08em">⭐ WHY VIJAY ELECTRONICS</span><h2>Wholesale Prices. Genuine Products. Easy WhatsApp Ordering.</h2></div></div>' +
@@ -2578,7 +2584,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   window.addEventListener('hashchange', render);
   document.addEventListener('DOMContentLoaded', function(){
     render(); // shows loading state
-    Promise.all([loadCatalog(), refreshSession()]).then(function(){
+    Promise.all([loadCatalog(), refreshSession(), loadIgOffers()]).then(function(){
       render();
       wireSearch();
     }).catch(function(){ /* error already shown */ });

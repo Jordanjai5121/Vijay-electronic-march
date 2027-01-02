@@ -1,0 +1,144 @@
+{
+  "source": "Instagram @vijay_electronics_tpj",
+  "source_url": "https://www.instagram.com/vijay_electronics_tpj/",
+  "updated_at": "2027-01-02",
+  "note": "Auto-refresh target: scheduled job extracts latest Instagram offers and rewrites this file only; site reads it at load, embedded fallback in index.html if fetch fails. price:null = price enquiry.",
+  "offers": [
+    {
+      "tag": "Home Theatre",
+      "title": "5.1 Home Theatre Setup — MITLA Amplifier + 10\" Subwoofer + 5 Speakers",
+      "price": 11000,
+      "img": "sub-amplifier",
+      "items": [
+        "MITLA amplifier",
+        "10\" subwoofer + 5 speakers",
+        "Bajaj EMI available",
+        "Tamil Nadu delivery"
+      ]
+    },
+    {
+      "tag": "Home Theatre",
+      "title": "Pantech 5.1 Heavy Amp Home Theater Combo",
+      "price": 9999,
+      "img": "audio",
+      "items": [
+        "Heavy amplifier combo",
+        "1-year warranty",
+        "Bajaj EMI available"
+      ]
+    },
+    {
+      "tag": "Subwoofer",
+      "title": "Toyotone 12\" Champion Subwoofer + MDF L-Ported Box",
+      "price": 7499,
+      "img": "sub-woofer",
+      "items": [
+        "1200W max / 600W RMS",
+        "MDF L-ported box included",
+        "Bajaj EMI available"
+      ]
+    },
+    {
+      "tag": "Subwoofer",
+      "title": "JBL OG 12\" Sub + 4th Order Box Combo",
+      "price": 9499,
+      "img": "sub-woofer",
+      "items": [
+        "1500W max / 325W RMS",
+        "1-year warranty",
+        "Bajaj EMI available"
+      ]
+    },
+    {
+      "tag": "Home Theatre",
+      "title": "JBL Subwoofer + 4th Order Box + Toyotone Speakers Theatre Setup",
+      "price": 16000,
+      "img": "sub-woofer",
+      "items": [
+        "Complete theatre setup",
+        "Toyotone speakers",
+        "Bajaj EMI available"
+      ]
+    },
+    {
+      "tag": "Soundbar",
+      "title": "Zebronics ZEB-ABABA1 Soundbar 200W RMS",
+      "price": 5500,
+      "img": "sub-soundbar",
+      "items": [
+        "5.25\" subwoofer",
+        "Bluetooth 5.3 · HDMI ARC",
+        "1-year warranty",
+        "Free Tamil Nadu delivery"
+      ]
+    },
+    {
+      "tag": "Portable Speaker",
+      "title": "Takai Portable Bluetooth Speakers with RGB LED",
+      "price": 899,
+      "onwards": true,
+      "img": "sub-speaker",
+      "items": [
+        "PS-10 — ₹899",
+        "PS-7 — ₹1,299",
+        "PS-11 — ₹1,399",
+        "PS-14 — ₹1,599"
+      ]
+    },
+    {
+      "tag": "TV Combo",
+      "title": "TV Combo Offers",
+      "price": 9999,
+      "onwards": true,
+      "img": "tv",
+      "items": [
+        "Combo offers starting at this price",
+        "Bajaj EMI available",
+        "Tamil Nadu delivery"
+      ]
+    },
+    {
+      "tag": "Kitchen Combo",
+      "title": "Kitchen Combo — Stove, Induction, Cooker, Mixie & More",
+      "price": 6999,
+      "onwards": true,
+      "img": "kitchen",
+      "items": [
+        "3-burner LPG stove",
+        "Induction · cooker · mixie",
+        "Kadai · tawa · pan",
+        "Tamil Nadu delivery"
+      ]
+    },
+    {
+      "tag": "Car Audio",
+      "title": "Harnam Underseat Subwoofer 10\"",
+      "price": 6500,
+      "img": "sub-car",
+      "items": [
+        "Underseat fitment",
+        "Ask for installation details"
+      ]
+    },
+    {
+      "tag": "Bass Tube",
+      "title": "Geesonic Active Bass Tube Subwoofer 6.5\" / 8\" / 10\" / 12\"",
+      "price": null,
+      "img": "sub-woofer",
+      "items": [
+        "70–160W RMS, built-in amplifier",
+        "24-month warranty"
+      ]
+    },
+    {
+      "tag": "Speakers",
+      "title": "Geesonic 2.5\" Full Range Surround Speakers GS-205S / GS-250A",
+      "price": null,
+      "img": "sub-speaker",
+      "items": [
+        "GS-205S — 500W",
+        "GS-250A — 600W"
+      ]
+    }
+  ]
+}
