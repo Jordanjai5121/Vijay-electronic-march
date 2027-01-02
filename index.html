@@ -1349,36 +1349,6 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
   var homeGroup = 'all';
   var homeQuery = '';
   var homeSort = 'relevance';
-  function homeProductsInner(){
-    var tiles = [{id:'all',name:'All Products',img:pickAsset('misc','all'),count:PRODUCTS.length}]
-      .concat(GROUPS.map(function(g){
-        return {id:g.id,name:g.name,img:pickAsset(ASSET_COUNT[g.id]?g.id:'misc',g.id),
-          count:PRODUCTS.filter(function(x){return x.group===g.id;}).length};
-      })).map(function(t){
-        return '<button class="direct-tile'+(homeGroup===t.id?' active':'')+'" data-home-group="'+t.id+'" aria-pressed="'+(homeGroup===t.id)+'">' +
-          '<img src="'+t.img+'" alt="" loading="lazy"><span>'+escapeHtml(t.name)+'</span><small>'+t.count+' products</small></button>';
-      }).join('');
-    var pool = homeGroup==='all' ? PRODUCTS : PRODUCTS.filter(function(x){return x.group===homeGroup;});
-    if(homeQuery){ var hq=homeQuery.toLowerCase(); pool=pool.filter(function(x){return (x.name+' '+x.brand+' '+x.category+' '+x.sku).toLowerCase().indexOf(hq)>-1;}); }
-    if(homeSort==='low') pool=pool.slice().sort(function(a,b){return a.price-b.price;});
-    if(homeSort==='high') pool=pool.slice().sort(function(a,b){return b.price-a.price;});
-    if(homeSort==='discount') pool=pool.slice().sort(function(a,b){return discPct(b)-discPct(a);});
-    var items = pool.slice(0,18);
-    var g = GROUPS.find(function(x){return x.id===homeGroup;});
-    return '<div class="direct-tiles">'+tiles+'</div>' +
-      '<div class="direct-head"><span class="direct-count">Showing '+items.length+' of '+pool.length+' '+(g?escapeHtml(g.name):'all')+' products — tap a tile to filter here, no page jump</span>' +
-      (g ? '<a class="sec-link" href="#/group/'+g.id+'">View all '+escapeHtml(g.name)+' →</a>' : '') + '</div>' +
-      (items.length ? '<div class="prod-grid">'+items.map(productCard).join('')+'</div>'
-                    : '<div class="empty"><h3>No products here yet</h3><p>Ask us on WhatsApp — stock updates daily.</p></div>');
-  }
-  function updateHomeProducts(){
-    var box = document.getElementById('homeProducts');
-    if(!box) return;
-    box.innerHTML = homeProductsInner();
-    bindActions(box);
-    initReveal();
-  }
-
   function igCard(o, idx){
     return '<div class="ig-card reveal">' +
       '<div data-offer-lightbox="'+(idx||0)+'" style="cursor:zoom-in" title="View offer poster">' + photoSlot(pickAsset(o.img, o.title), ICONS.box, 'offer-photo', ASSETS.audio[0]) + '</div>' +
@@ -2120,10 +2090,6 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     document.querySelectorAll('[data-landing-skip]').forEach(function(el){
       el.addEventListener('click', function(){ try{localStorage.setItem('ve-store-chosen','1');}catch(e){} render(); });
     });
-    var homeSearch=document.getElementById('homeSearch');
-    if(homeSearch){ homeSearch.addEventListener('input', function(){ homeQuery=homeSearch.value.trim(); updateHomeProducts(); }); }
-    var homeSortEl=document.getElementById('homeSort');
-    if(homeSortEl){ homeSortEl.value=homeSort; homeSortEl.addEventListener('change', function(){ homeSort=homeSortEl.value; updateHomeProducts(); }); }
     var backTop=document.getElementById('backTop');
     if(backTop){
       var onScroll=function(){ backTop.classList.toggle('show', window.scrollY>600); };
