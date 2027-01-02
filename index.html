@@ -983,6 +983,39 @@ header.site{background:rgba(255,253,246,.96)!important;border-bottom:0!important
 .spring-offer-title{font-size:17px!important;line-height:1.3;letter-spacing:.01em}
 .offer-banner-card p{font-size:12px!important;margin-top:2px}
 @media(max-width:600px){.spring-offer-title{font-size:15px!important}.offer-banner-card p{font-size:11px!important}.offer-banner-card{padding:8px 8px 2px!important}}
+
+/* ===== Why section compact + Bajaj/TN info tabs + stores side-by-side ===== */
+.why-grid{max-width:940px;margin:0 auto;gap:16px}
+.why-photo{min-height:190px;border-radius:18px}
+.why-badge{left:12px;bottom:12px;padding:9px 13px;border-radius:12px;font-size:14px}
+.why-badge span{font-size:11px}
+.check-list{gap:8px;font-size:12.5px;margin-top:4px}
+.check-ic{width:19px;height:19px;font-size:11px}
+.info-grid{gap:10px;margin-top:12px}
+button.info-card{font:inherit;text-align:left;cursor:pointer;width:100%}
+.info-card{padding:13px 15px;border-radius:15px}
+.info-card h3{font-size:14.5px;margin-bottom:4px}
+.info-card p{font-size:12px;line-height:1.5}
+.info-ic{font-size:19px;margin-bottom:6px}
+.info-card .tap-check{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:850;color:var(--amber-dark,#b45309)}
+.info-modal{max-width:620px!important;max-height:88vh;overflow:auto;padding:24px!important;animation:modalIn .28s ease}
+.info-modal h3{color:var(--navy);font-size:19px}
+.info-modal h4{color:var(--navy);font-size:14px;margin:16px 0 6px}
+.info-modal p,.info-modal li{font-size:13px;line-height:1.65;color:#444}
+.info-modal ul,.info-modal ol{margin:4px 0 0 18px;padding:0}
+.info-modal .terms-note{background:#fff7e8;border:1px solid #f3d9a4;border-radius:12px;padding:10px 12px;margin-top:14px}
+.store-accordion{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:940px;align-items:start}
+.store-acc-btn{padding:12px 10px;justify-content:center;gap:6px}
+.store-acc-btn h3{font-size:14.5px;white-space:nowrap}
+.store-acc.open{grid-column:1/-1}
+@media(max-width:600px){
+ .why-photo{min-height:150px}
+ .store-accordion{gap:7px}
+ .store-acc-btn{padding:10px 4px}
+ .store-acc-btn h3{font-size:12.5px}
+ .store-acc-btn .chev{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.info-modal{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1649,8 +1682,8 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       '<li><span class="check-ic">✓</span><span><b>Tamil Nadu delivery</b> + store pickup, brand warranty support</span></li>' +
       '<li><span class="check-ic">✓</span><span><b>Real Instagram offers</b> updated from our official page</span></li></ul>' +
       '<div class="info-grid" style="grid-template-columns:1fr 1fr">' +
-      '<div class="info-card"><div class="info-ic">💳</div><h3>Bajaj EMI</h3><p>Easy monthly instalments on eligible TVs, theatres and appliances.</p></div>' +
-      '<div class="info-card"><div class="info-ic">🚚</div><h3>TN Delivery</h3><p>Pickup from a store or delivery across Tamil Nadu — confirm on WhatsApp.</p></div>' +
+      '<button type="button" class="info-card" data-info-tab="bajaj"><div class="info-ic">💳</div><h3>Bajaj EMI</h3><p>Easy monthly instalments on eligible TVs, theatres and appliances.</p><span class="tap-check">Tap to check rules, documents &amp; process →</span></button>' +
+      '<button type="button" class="info-card" data-info-tab="delivery"><div class="info-ic">🚚</div><h3>TN Delivery</h3><p>Pickup from a store or delivery across Tamil Nadu — delivery charges may apply, confirm on WhatsApp.</p><span class="tap-check">Tap to check delivery terms →</span></button>' +
       '</div></div></div>' +
     '</div></section>' +
     '<section class="pad reveal" style="padding-top:0"><div class="wrap">' +
@@ -2292,7 +2325,51 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     }, true);
   }
 
+
+  function openInfoTab(kind){
+    var bg=document.getElementById('modalBg');
+    var bajaj = kind==='bajaj';
+    var body = bajaj ?
+      '<h3>💳 Bajaj EMI — Rules, Documents &amp; Process</h3>' +
+      '<div class="od-tabs"><button class="active" data-info-pane="rules">Rules</button><button data-info-pane="docs">Documents</button><button data-info-pane="process">Process</button></div>' +
+      '<div class="od-pane" id="infoPane"></div>' +
+      '<p class="terms-note">EMI is subject to Bajaj Finserv approval, eligibility, product and store terms. Approval, down payment, tenure and charges are confirmed by Bajaj/the store — no guarantee is given on this website.</p>'
+      :
+      '<h3>🚚 TN Delivery — Terms</h3>' +
+      '<ul><li>Store pickup is available from Trichy, Madurai and Othakadai.</li>' +
+      '<li>Delivery across Tamil Nadu can be arranged for eligible products and locations.</li>' +
+      '<li><b>Delivery is not fully free — delivery charges may apply</b> based on distance, product size/weight and delivery method, as per terms &amp; conditions.</li>' +
+      '<li>Final delivery charge and time will be confirmed on WhatsApp before payment/dispatch.</li>' +
+      '<li>Please check the product at delivery and report any damage immediately to the store.</li></ul>' +
+      '<p class="terms-note">Charges may apply by terms &amp; conditions — please confirm the exact charge with your store on WhatsApp before ordering.</p>';
+    bg.innerHTML='<div class="modal info-modal" role="dialog" aria-modal="true"><button class="modal-close" data-close-modal="1">×</button>'+body+
+      '<div class="pm-actions"><button type="button" class="btn btn-wa" data-info-wa="1">💬 Ask on WhatsApp</button></div></div>';
+    bg.classList.add('open');
+    bg.querySelector('[data-close-modal]').addEventListener('click',closeModal);
+    bg.addEventListener('click',function(e){ if(e.target===bg) closeModal(); });
+    var wa=bg.querySelector('[data-info-wa]');
+    if(wa) wa.addEventListener('click',function(){ closeModal(); openStoreModal(bajaj?'Hello Vijay Electronics, I want to check Bajaj EMI eligibility, documents and process for a product. Please help me.':'Hello Vijay Electronics, I want to check TN delivery charge and time for a product. Please help me.'); });
+    if(bajaj){
+      var panes={
+        rules:'<h4>Basic eligibility &amp; rules</h4><ul><li>Available only on eligible products and at participating stores.</li><li>Applicant should be an adult with valid ID and a regular income source, as per Bajaj Finserv norms.</li><li>Existing Bajaj EMI card holders may get faster processing, subject to available limit.</li><li>Down payment, processing fee, interest, tenure and monthly EMI depend on Bajaj approval and the selected scheme.</li><li>EMI approval is not guaranteed by Vijay Electronics.</li></ul>',
+        docs:'<h4>Basic documents needed</h4><ul><li>Aadhaar card</li><li>PAN card</li><li>Address proof (if address differs from Aadhaar)</li><li>Income proof / bank details as asked by Bajaj (salary slip, bank statement or existing EMI card)</li><li>Mobile number linked with Aadhaar/Bajaj for OTP verification</li></ul><p>Final document list is confirmed by Bajaj/the store during verification.</p>',
+        process:'<h4>Process method</h4><ol><li>Choose your product on this website or in store.</li><li>Tap WhatsApp and select your store — Trichy, Madurai or Othakadai.</li><li>Store checks product eligibility and shares the EMI options.</li><li>Bajaj verification is completed with your documents/OTP.</li><li>Pay the down payment / first amount if applicable.</li><li>After Bajaj approval, collect the product or confirm delivery, and pay monthly EMI as per schedule.</li></ol>'
+      };
+      var pane=document.getElementById('infoPane'); pane.innerHTML=panes.rules;
+      bg.querySelectorAll('[data-info-pane]').forEach(function(t){
+        t.addEventListener('click',function(){
+          bg.querySelectorAll('[data-info-pane]').forEach(function(x){x.classList.remove('active');});
+          t.classList.add('active');
+          pane.style.animation='none'; void pane.offsetWidth; pane.style.animation='';
+          pane.innerHTML=panes[t.getAttribute('data-info-pane')];
+        });
+      });
+    }
+  }
   function bindActions(root){
+    root.querySelectorAll('[data-info-tab]').forEach(function(el){
+      el.addEventListener('click', function(){ openInfoTab(el.getAttribute('data-info-tab')); });
+    });
     root.querySelectorAll('[data-store-acc-btn]').forEach(function(el){
       el.addEventListener('click', function(){
         var acc = el.closest('.store-acc'); if(!acc) return;
