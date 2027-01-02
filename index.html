@@ -943,6 +943,19 @@ footer{background:linear-gradient(180deg,#17233b,#0b1220)}
 }
 @media(max-width:600px){.spring-offer-title{font-size:20px}@keyframes offerSpringLR{0%{transform:translateX(-14px) scaleX(.3);opacity:.9}14%{transform:translateX(-4px) scaleX(1.06);opacity:1}21%{transform:translateX(-2px) scaleX(.95)}28%{transform:translateX(0) scaleX(1)}42%{transform:translateX(14px) scaleX(1)}56%{transform:translateX(14px) scaleX(.3);opacity:.9}70%{transform:translateX(4px) scaleX(1.06);opacity:1}77%{transform:translateX(2px) scaleX(.95)}84%{transform:translateX(0) scaleX(1)}100%{transform:translateX(-14px) scaleX(.3);opacity:.9}}}
 @media(prefers-reduced-motion:reduce){.spring-offer-title{animation:none;transform:none}}
+/* Centered slow spring headings */
+.offer-banner-card{justify-content:center;text-align:center}
+.offer-banner-card>div{width:100%;text-align:center}
+.spring-offer-title{animation-duration:11s;font-size:22px}
+.offer-banner-card p{font-size:13px}
+.sec-head.spring-head{overflow:hidden;width:100%;justify-content:center;text-align:center;flex-direction:column;align-items:center;margin-bottom:18px}
+.sec-head.spring-head>div{display:inline-block;transform-origin:center;will-change:transform;animation:offerSpringLR 11s ease-in-out infinite;max-width:100%}
+.sec-head.spring-head h2{font-size:22px!important;line-height:1.25}
+.sec-head.spring-head p{font-size:13px!important}
+.sec-head.spring-head span{font-size:12px}
+.sec-head.spring-head .sec-link{align-self:center}
+@media(max-width:600px){.spring-offer-title{font-size:18px}.sec-head.spring-head h2{font-size:18px!important}.sec-head.spring-head p{font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){.sec-head.spring-head>div{animation:none;transform:none}}
 </style>
 </head>
 <body>
@@ -1592,13 +1605,13 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
 
     return '' +
     '<section class="pad reveal home-categories" style="padding-top:26px;padding-bottom:10px"><div class="wrap">' +
-      '<div class="sec-head"><div><h2>Shop by Category</h2><p>Wholesale prices · order on WhatsApp</p></div></div>' +
+      '<div class="sec-head spring-head"><div><h2>Shop by Category</h2><p>Wholesale prices · order on WhatsApp</p></div></div>' +
       '<div class="poster-grid">'+groupCards+'</div>' +
     '</div></section>' +
     offerBannerBelowHtml() +
-    '<section class="pad reveal" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="sec-head"><div><h2>Brands We Sell</h2><p>Audio-first range, genuine products with warranty support</p></div></div><div class="brands-row"><button class="brand-btn" data-nav="#/brand/TOYOTONE">TOYOTONE</button><button class="brand-btn" data-nav="#/brand/JBL">JBL</button><button class="brand-btn" data-nav="#/brand/ZEBRONICS">ZEBRONICS</button><button class="brand-btn" data-nav="#/brand/GEESONIC">GEESONIC</button><button class="brand-btn" data-nav="#/brand/TAKAI">TAKAI</button><button class="brand-btn" data-nav="#/brand/MITLA">MITLA</button><button class="brand-btn" data-nav="#/brand/TARGET">TARGET</button><button class="brand-btn" data-nav="#/brand/HARNAM">HARNAM</button><button class="brand-btn" data-nav="#/brand/WORLDTECH">WORLDTECH</button><button class="brand-btn" data-nav="#/brand/IMPEX">IMPEX</button><button class="brand-btn" data-nav="#/brand/BAJAJ">BAJAJ</button><button class="brand-btn" data-nav="#/brand/PIONEER">PIONEER</button></div></div></section>' +
+    '<section class="pad reveal" style="padding-top:0;padding-bottom:0"><div class="wrap"><div class="sec-head spring-head"><div><h2>Brands We Sell</h2><p>Audio-first range, genuine products with warranty support</p></div></div><div class="brands-row"><button class="brand-btn" data-nav="#/brand/TOYOTONE">TOYOTONE</button><button class="brand-btn" data-nav="#/brand/JBL">JBL</button><button class="brand-btn" data-nav="#/brand/ZEBRONICS">ZEBRONICS</button><button class="brand-btn" data-nav="#/brand/GEESONIC">GEESONIC</button><button class="brand-btn" data-nav="#/brand/TAKAI">TAKAI</button><button class="brand-btn" data-nav="#/brand/MITLA">MITLA</button><button class="brand-btn" data-nav="#/brand/TARGET">TARGET</button><button class="brand-btn" data-nav="#/brand/HARNAM">HARNAM</button><button class="brand-btn" data-nav="#/brand/WORLDTECH">WORLDTECH</button><button class="brand-btn" data-nav="#/brand/IMPEX">IMPEX</button><button class="brand-btn" data-nav="#/brand/BAJAJ">BAJAJ</button><button class="brand-btn" data-nav="#/brand/PIONEER">PIONEER</button></div></div></section>' +
     '<section class="pad reveal" style="padding-top:0"><div class="wrap">' +
-      '<div class="sec-head"><div><span style="color:#ffcf9a;font-weight:850;letter-spacing:.08em">⭐ WHY VIJAY ELECTRONICS</span><h2>Wholesale Prices. Genuine Products. Easy WhatsApp Ordering.</h2></div></div>' +
+      '<div class="sec-head spring-head"><div><span style="color:#ffcf9a;font-weight:850;letter-spacing:.08em">⭐ WHY VIJAY ELECTRONICS</span><h2>Wholesale Prices. Genuine Products. Easy WhatsApp Ordering.</h2></div></div>' +
       '<div class="why-grid"><div class="why-photo"><img src="'+IMG.hero+'" alt=""><div class="why-badge">25k+ Instagram followers<span>@vijay_electronics_tpj · daily offer updates</span></div></div>' +
       '<div><ul class="check-list">' +
       '<li><span class="check-ic">✓</span><span><b>Complete electronics range</b> — TVs, audio, fans, kitchen &amp; home appliances in one shop</span></li>' +
@@ -1612,7 +1625,7 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       '</div></div></div>' +
     '</div></section>' +
     '<section class="pad reveal" style="padding-top:0"><div class="wrap">' +
-      '<div class="sec-head"><div><span style="color:#ffcf9a;font-weight:850;letter-spacing:.08em">📍 CONTACT</span><h2>Our Stores</h2><p>Trichy · Madurai · Othakadai</p></div><a class="sec-link" href="#/stores">All stores →</a></div>' +
+      '<div class="sec-head spring-head"><div><span style="color:#ffcf9a;font-weight:850;letter-spacing:.08em">📍 CONTACT</span><h2>Our Stores</h2><p>Trichy · Madurai · Othakadai</p></div><a class="sec-link" href="#/stores">All stores →</a></div>' +
       '<div class="store-mini-grid">'+allStores().map(renderStoreCard).join('')+'</div><p style="font-size:10px;color:var(--muted);margin-top:6px">Place photos: Wikimedia Commons contributors (CC BY-SA)</p>' +
     '</div></section>';
   }
