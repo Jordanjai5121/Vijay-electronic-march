@@ -900,14 +900,17 @@ footer{background:linear-gradient(180deg,#17233b,#0b1220)}
 @media(max-width:600px){.ig-head{width:34px;height:34px}.headicons{gap:8px}}
 /* Gold letter drizzle: small VIJAY ELECTRONICS strips falling top to bottom */
 .letter-drizzle{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2;contain:strict}
-.letter-drizzle span{position:absolute;top:-520px;left:var(--x);writing-mode:vertical-rl;font-family:'Sora',sans-serif;font-size:var(--s,10px);font-weight:800;letter-spacing:.38em;white-space:nowrap;color:#c98a0a;text-shadow:0 0 7px rgba(255,190,40,.75),0 0 2px rgba(255,215,90,.9);opacity:0;will-change:transform,opacity;animation:veLetterDrizzle var(--d,24s) linear infinite;animation-delay:var(--delay,0s)}
-@keyframes veLetterDrizzle{0%{transform:translate3d(0,0,0);opacity:0}7%{opacity:.20}18%{opacity:.07}30%{opacity:.24}46%{opacity:.10}62%{opacity:.22}78%{opacity:.08}92%{opacity:.18}100%{transform:translate3d(0,calc(100vh + 620px),0);opacity:0}}
+.letter-drizzle span{position:absolute;top:-46px;left:var(--x);transform:translateX(-50%);writing-mode:horizontal-tb;text-orientation:mixed;font-family:'Sora',sans-serif;font-size:var(--s,10px);font-weight:800;letter-spacing:.22em;white-space:nowrap;color:#c98a0a;text-shadow:0 0 7px rgba(255,190,40,.75),0 0 2px rgba(255,215,90,.9);opacity:0;will-change:transform,opacity;animation:veLetterDrizzle var(--d,24s) linear infinite;animation-delay:var(--delay,0s)}
+@keyframes veLetterDrizzle{0%{transform:translate3d(-50%,0,0);opacity:0}7%{opacity:.20}18%{opacity:.07}30%{opacity:.24}46%{opacity:.10}62%{opacity:.22}78%{opacity:.08}92%{opacity:.18}100%{transform:translate3d(-50%,calc(100vh + 90px),0);opacity:0}}
 @media(max-width:600px){.letter-drizzle span:nth-child(even){display:none}.letter-drizzle span{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.letter-drizzle{display:none}}
+/* Logo background: dark gold/brown matching white-yellow letters, no black */
+.logo{background:linear-gradient(135deg,#5a3d05 0%,#8a6208 52%,#3d2c04 100%)!important;box-shadow:0 10px 24px -12px rgba(138,98,8,.8),inset 0 0 0 1px rgba(255,224,130,.75)!important}
+.logo-mark-wrap{background:linear-gradient(135deg,#fff7dd,#f5c542)}
 </style>
 </head>
 <body>
-<div class="letter-drizzle" aria-hidden="true"><span style="--x:2%;--d:26s;--delay:-4s;--s:10px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:8%;--d:21s;--delay:-13s;--s:9px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:14%;--d:29s;--delay:-8s;--s:11px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:20%;--d:23s;--delay:-18s;--s:9px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:26%;--d:27s;--delay:-2s;--s:10px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:32%;--d:20s;--delay:-11s;--s:9px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:38%;--d:30s;--delay:-16s;--s:11px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:44%;--d:24s;--delay:-6s;--s:9px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:50%;--d:28s;--delay:-20s;--s:10px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:56%;--d:22s;--delay:-9s;--s:9px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:62%;--d:26s;--delay:-15s;--s:11px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:68%;--d:21s;--delay:-3s;--s:9px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:74%;--d:29s;--delay:-12s;--s:10px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:80%;--d:24s;--delay:-19s;--s:9px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:86%;--d:27s;--delay:-7s;--s:11px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:92%;--d:22s;--delay:-14s;--s:9px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span><span style="--x:97%;--d:25s;--delay:-5s;--s:10px">VIJAY ELECTRONICS • VIJAY ELECTRONICS •</span></div>
+<div class="letter-drizzle" aria-hidden="true"><span style="--x:2%;--d:26s;--delay:-4s;--s:10px">VIJAY ELECTRONICS</span><span style="--x:8%;--d:21s;--delay:-13s;--s:9px">VIJAY ELECTRONICS</span><span style="--x:14%;--d:29s;--delay:-8s;--s:11px">VIJAY ELECTRONICS</span><span style="--x:20%;--d:23s;--delay:-18s;--s:9px">VIJAY ELECTRONICS</span><span style="--x:26%;--d:27s;--delay:-2s;--s:10px">VIJAY ELECTRONICS</span><span style="--x:32%;--d:20s;--delay:-11s;--s:9px">VIJAY ELECTRONICS</span><span style="--x:38%;--d:30s;--delay:-16s;--s:11px">VIJAY ELECTRONICS</span><span style="--x:44%;--d:24s;--delay:-6s;--s:9px">VIJAY ELECTRONICS</span><span style="--x:50%;--d:28s;--delay:-20s;--s:10px">VIJAY ELECTRONICS</span><span style="--x:56%;--d:22s;--delay:-9s;--s:9px">VIJAY ELECTRONICS</span><span style="--x:62%;--d:26s;--delay:-15s;--s:11px">VIJAY ELECTRONICS</span><span style="--x:68%;--d:21s;--delay:-3s;--s:9px">VIJAY ELECTRONICS</span><span style="--x:74%;--d:29s;--delay:-12s;--s:10px">VIJAY ELECTRONICS</span><span style="--x:80%;--d:24s;--delay:-19s;--s:9px">VIJAY ELECTRONICS</span><span style="--x:86%;--d:27s;--delay:-7s;--s:11px">VIJAY ELECTRONICS</span><span style="--x:92%;--d:22s;--delay:-14s;--s:9px">VIJAY ELECTRONICS</span><span style="--x:97%;--d:25s;--delay:-5s;--s:10px">VIJAY ELECTRONICS</span></div>
 <div id="app"></div>
 <div class="toast" id="toast"></div>
 <div class="modal-bg" id="modalBg"></div>
@@ -1539,10 +1542,8 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
         '<a class="btn btn-wa" href="'+igWaLink(o)+'" target="_blank" rel="noopener">💬 WhatsApp Order</a></div></div>';
     }).join('');
     return '<section class="offer-banner-below"><div class="wrap">' +
-      '<div class="offer-banner-card"><div><span style="font-weight:850;letter-spacing:.08em;font-size:12px">⚡ VIJAY ELECTRONICS SPECIAL OFFERS</span>' +
-      '<h2>Wholesale Deals — Order on WhatsApp</h2><p>TV combos, home theatres, speakers &amp; kitchen combos · Bajaj EMI · TN delivery</p></div>' +
-      '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-navy" href="#/offers">🔥 View All Offers</a>' +
-      '<a class="btn btn-ig" href="https://www.instagram.com/vijay_electronics_tpj" target="_blank" rel="noopener">📸 Instagram Offers</a></div></div>' +
+      '<div class="offer-banner-card"><div><h2>⚡ VIJAY ELECTRONICS SPECIAL OFFERS</h2>' +
+      '<p>Click Your Offer &amp; Enjoy</p></div></div>' +
       (deals ? '<div class="deal-row">'+deals+'</div>' : '') +
       '</div></section>';
   }
