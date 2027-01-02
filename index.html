@@ -246,7 +246,12 @@ footer{background:var(--navy);color:#c9d3e8;padding:56px 0 26px;margin-top:40px;
 .pagehead h1{font-size:24px;margin-top:6px;}
  
 /* Category / listing layout */
-.listing{display:grid;grid-template-columns:250px 1fr;gap:32px;align-items:start;padding:36px 0 70px;}
+.listing{display:block;padding:18px 0 64px;}
+.subcat-bar{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px;box-shadow:0 2px 10px rgba(90,61,5,.05);}
+.subcat-bar label{font-size:13px;font-weight:800;color:var(--navy);white-space:nowrap;text-transform:uppercase;letter-spacing:.04em;}
+.subcat-sel{flex:1;min-width:0;border:1.5px solid #d8b64c;border-radius:10px;padding:11px 12px;font-size:15px;font-weight:700;background:#fffdf4;color:var(--ink);}
+.subcat-sel:focus{outline:2px solid rgba(216,182,76,.45);border-color:#b98a12;}
+@media(max-width:640px){.subcat-bar{padding:10px 12px}.subcat-bar label{font-size:11.5px}.subcat-sel{font-size:14.5px;padding:10px}.listing{padding-top:14px}.listing-top{gap:10px}.listing-tools{width:100%}.listing-tools .group-search{flex:1 1 100%}.listing-tools .sortsel{flex:1}}
 .filterbox{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:20px;position:sticky;top:96px;}
 .filterbox h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:12px;}
 .filter-chip{display:flex;justify-content:space-between;padding:8px 4px;font-size:13.5px;border-radius:8px;cursor:pointer;}
@@ -1624,9 +1629,9 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
     if(sort==='discount') list = list.slice().sort(function(a,b){return discPct(b)-discPct(a);});
     if(sort==='name') list = list.slice().sort(function(a,b){return a.name.localeCompare(b.name);});
 
-    var chips = '<div class="filter-chip'+(!activeCat?' active':'')+'" data-cat="">All '+escapeHtml(g.name)+'<span class="n">'+all.length+'</span></div>' +
+    var subOptions = '<option value=""'+(!activeCat?' selected':'')+'>All '+escapeHtml(g.name)+'</option>' +
       Object.keys(cats).sort().map(function(c){
-        return '<div class="filter-chip'+(activeCat===c?' active':'')+'" data-cat="'+escapeHtml(c)+'">'+escapeHtml(c)+'<span class="n">'+cats[c]+'</span></div>';
+        return '<option value="'+escapeHtml(c)+'"'+(activeCat===c?' selected':'')+'>'+escapeHtml(c)+'</option>';
       }).join('');
     function sel(v, cur){ return v===cur ? ' selected' : ''; }
     var hasFilter = !!(activeCat || q || price!=='all' || sort!=='relevance');
@@ -1637,13 +1642,14 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
       '<h1>'+escapeHtml(activeCat || g.name)+'</h1>' +
     '</div></div>' +
     '<div class="wrap listing" id="listingTop">' +
-      '<div class="filterbox">' +
-        '<h4>Categories</h4>' + chips +
-        (hasFilter ? '<button class="btn btn-outline btn-block" style="margin-top:14px" data-clear-filters="1">Clear all filters</button>' : '') +
+      '<div class="subcat-bar">' +
+        '<label for="subCatSel">Sub Category</label>' +
+        '<select class="subcat-sel" id="subCatSel" aria-label="Select sub category">' + subOptions + '</select>' +
+        (hasFilter ? '<button class="btn btn-outline" data-clear-filters="1">Clear</button>' : '') +
       '</div>' +
       '<div>' +
         '<div class="listing-top">' +
-          '<div class="count" id="listingCount">Showing <strong>'+list.length+'</strong> of '+all.length+' products'+(activeCat?' in <strong>'+escapeHtml(activeCat)+'</strong>':'')+(q?' for “'+escapeHtml(state.route.q)+'”':'')+'</div>' +
+          '<div class="count" id="listingCount">'+(activeCat?'<strong>'+escapeHtml(activeCat)+'</strong> · ':'')+'Wholesale prices'+(q?' · for “'+escapeHtml(state.route.q)+'”':'')+'</div>' +
           '<div class="listing-tools">' +
             '<input class="group-search" id="groupSearch" type="search" placeholder="Search in '+escapeHtml(g.name)+'…" value="'+escapeHtml(state.route.q||'')+'" aria-label="Search in this category">' +
             '<select class="sortsel" id="priceSel" aria-label="Price range">' +
@@ -2315,6 +2321,11 @@ window.__VE_SUPABASE_ANON_KEY__ = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi
         nav(groupHash(parseHash().id, {}));
       });
     });
+    var subCatSel = document.getElementById('subCatSel');
+    if(subCatSel){ subCatSel.addEventListener('change', function(){
+      var r = parseHash(); scrollToListing = true;
+      nav(groupHash(r.id, {cat:subCatSel.value || null, sort:r.sort, q:r.q, price:r.price}));
+    }); }
     var sortSel = document.getElementById('sortSel');
     if(sortSel){ sortSel.addEventListener('change', function(){
       var r = parseHash(); scrollToListing = true;
