@@ -956,6 +956,18 @@ footer{background:linear-gradient(180deg,#17233b,#0b1220)}
 .sec-head.spring-head .sec-link{align-self:center}
 @media(max-width:600px){.spring-offer-title{font-size:18px}.sec-head.spring-head h2{font-size:18px!important}.sec-head.spring-head p{font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){.sec-head.spring-head>div{animation:none;transform:none}}
+/* Header no box + headings simple slow left-right (2027-01-02) */
+header.site{background:rgba(255,253,246,.96)!important;border-bottom:0!important;box-shadow:none!important}
+.logo{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+.logo-mark-wrap{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.logo-word-main{color:#102a52!important}
+.logo-word-main .logo-letter:nth-child(5){color:#d99a00!important}
+.logo-word-sub{color:#b77900!important}
+@keyframes veHeadingLR{0%{transform:translateX(-18px)}50%{transform:translateX(18px)}100%{transform:translateX(-18px)}}
+.spring-offer-title{animation:veHeadingLR 9s ease-in-out infinite!important;transform-origin:center}
+.sec-head.spring-head>div{animation:veHeadingLR 9s ease-in-out infinite!important;transform-origin:center}
+@media(max-width:600px){@keyframes veHeadingLR{0%{transform:translateX(-8px)}50%{transform:translateX(8px)}100%{transform:translateX(-8px)}}.logo{gap:7px;padding:0!important}}
+@media(prefers-reduced-motion:reduce){.spring-offer-title,.sec-head.spring-head>div{animation:none!important;transform:none!important}}
 </style>
 </head>
 <body>
